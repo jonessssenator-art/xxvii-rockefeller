@@ -222,3 +222,41 @@ body[data-edition] :focus-visible{outline:2px solid var(--highlight);outline-off
 ::selection{background:#682a32;color:#fff4df}
 @media(max-width:760px){body[data-edition] .oil #rockefeller:before{background:linear-gradient(transparent 27%,#320e16c9 59%,#250b12f5)}}
 @media(forced-colors:active){.oil.cabinet header .intro h1 span{color:CanvasText}}
+
+/* The desk is the backdrop to the contact form. */
+body[data-edition] .oil #contact{
+ background-image:linear-gradient(180deg,#210d12c9,transparent 23%,transparent 66%,#16080bf5),linear-gradient(90deg,#120807ad,#1a090c52 55%,#220b0f55),var(--scene)!important;
+ background-size:cover!important;background-position:center!important;
+ padding:clamp(54px,6vw,112px) 6vw 26px;scroll-margin-top:64px
+}
+body[data-edition] .oil #contact:before{content:none}
+#contact .contactGrid{grid-template-columns:1fr minmax(365px,42%);gap:6vw}
+#contact .contactGrid>div{padding-top:2vw;text-shadow:0 2px 12px #100604}
+#contact .contactGrid h2.oil-title{margin-bottom:20px;font-size:clamp(46px,5.6vw,104px)}
+#contact .contactGrid>div p{max-width:37ch;text-wrap:pretty}
+#contact .contactLinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:390px;margin-top:30px}
+#contact .contactLinks a,#contact .letter [role=status] :is(button,a){
+ display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;
+ margin:0;border:1px solid #c5a16b99;border-radius:32px;background:#260e12d9;
+ color:var(--fg);text-decoration:none;font:500 16px/1.35 G;transition:background .22s,border-color .22s
+}
+#contact .contactLinks a:hover,#contact .letter [role=status] :is(button,a):hover{background:#682a32;border-color:var(--highlight)}
+#contact .letter{background:linear-gradient(130deg,#421820ec,#210d12f7);border:1px solid #c5a16b77;border-radius:20px;padding:clamp(22px,2.4vw,48px);gap:18px;margin:0;box-shadow:0 16px 50px #10050840}
+#contact .letter label{font:500 16px/1.4 G;gap:7px;min-width:0}
+#contact .letter :is(select,input,textarea){background:#19090caa;border:1px solid #c5a16b80;border-radius:9px;padding:12px 14px;line-height:1.35;resize:vertical}
+#contact .letter :is(select,input,textarea):focus{border-color:var(--highlight)}
+#contact .letter .action{text-align:center;width:100%;padding:14px 10px;font:550 16px/1.35 G}
+#contact .letter small{color:var(--sub);line-height:1.5;text-align:center}
+#contact .letter small a{border:0;padding:0;font-size:inherit;color:var(--highlight);text-decoration:underline;text-underline-offset:3px}
+#contact .letter [role=status]{display:flex;flex-wrap:wrap;gap:12px;min-width:0}
+#contact .letter [role=status] p{width:100%;font-size:16px}
+#contact aside{margin-top:clamp(40px,5vw,90px);padding-top:20px;border-color:#c5a16b88;align-items:center}
+#contact aside a{padding:7px 0;color:var(--fg);border:0}
+@media(max-width:800px){
+ body[data-edition] .oil #contact{padding:52px 5vw 20px;background-image:linear-gradient(#210d12b8,#19080a88 240px,#250b10ee 540px),var(--scene),var(--canvas)!important;background-size:100% 100%,auto 550px,cover!important;background-repeat:no-repeat;background-position:top,60% top,center!important}
+ #contact .contactGrid>div{padding:0}
+ #contact .contactGrid h2.oil-title{font-size:clamp(36px,10.5vw,62px);margin-bottom:14px}
+ #contact .contactLinks{margin:22px 0 34px}
+ #contact .letter{padding:20px 16px;gap:16px}
+ #contact aside{margin-top:28px;gap:6px 12px;flex-wrap:wrap}
+}
