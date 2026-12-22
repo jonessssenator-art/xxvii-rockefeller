@@ -119,3 +119,7 @@ body[data-edition] .oil main>section:not(#rockefeller),body[data-edition] main[c
 }
 body[data-edition] .oil main>section:is(#path,#faq,#process,#niches,#services,#journal){background-size:cover,cover!important;background-repeat:no-repeat!important}
 body[data-edition] .oil #faq summary:after{color:var(--fg);text-shadow:0 1px 5px #090503}
+
+.oil.cabinet .art::after{content:"";position:absolute;left:86.6%;bottom:46.5%;height:34%;aspect-ratio:2/3;transform:translateX(-50%);background:url(/xxvii-rockefeller/media/oil/rock-seat.png) center bottom/contain no-repeat;filter:saturate(.69) brightness(.77) drop-shadow(-4px 3px 4px #0e0806df);pointer-events:none}
+@media(max-aspect-ratio:7/5){.oil.cabinet .art::after{left:32%;bottom:70%;height:24%;transform:translateX(-50%) scaleX(-1)}}
+@media(max-aspect-ratio:3/4){.oil.cabinet .art::after{left:calc(50% - 34vw);bottom:72%;transform:translateX(-50%) scaleX(-1);height:min(23%,46vw)}}
