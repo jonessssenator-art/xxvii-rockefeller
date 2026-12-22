@@ -1,0 +1,1185 @@
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Термовент</title>
+<style>
+/* Шрифты лежат на xxvii.ru в /xxvii-rockefeller/media/fonts/demos (лицензия SIL OFL 1.1, файлы OFL.txt рядом со шрифтами) */
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:600;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/big-shoulders-display/big-shoulders-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/big-shoulders-display/big-shoulders-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:800;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/big-shoulders-display/big-shoulders-display-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-mono/ibm-plex-mono-normal-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-mono/ibm-plex-mono-normal-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-mono/ibm-plex-mono-normal-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-mono/ibm-plex-mono-normal-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-mono/ibm-plex-mono-normal-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-mono/ibm-plex-mono-normal-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-stretch:100%;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/ibm-plex-sans/ibm-plex-sans-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+  /* ---------- Tokens ---------- */
+  :root{
+    --paper:#F2F3EF;
+    --card:#FFFFFF;
+    --ink:#132029;
+    --steel:#55636C;
+    --line:#D9DDD8;
+    --line-strong:#C3C9C3;
+    --navy:#152537;
+    --navy-2:#1E3A52;
+    --on-navy:#EDF1EF;
+    --on-navy-muted:#9AACB5;
+    --accent:#F2B705;
+    --accent-ink:#152537;
+    --ok-bg:#EFF6EC;
+    --ok-line:#B9D6AC;
+    --ok-ink:#2B4A22;
+    --radius:3px;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --display:'Big Shoulders Display',var(--sans);
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --maxw:1180px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F171D;
+      --card:#172128;
+      --ink:#E7ECE9;
+      --steel:#93A3A6;
+      --line:#2A363B;
+      --line-strong:#3A484D;
+      --navy:#0B141C;
+      --navy-2:#132C3E;
+      --on-navy:#E9EFEC;
+      --on-navy-muted:#8CA0A8;
+      --accent:#F2B705;
+      --accent-ink:#0F171D;
+      --ok-bg:#16261A;
+      --ok-line:#3A5A32;
+      --ok-ink:#B9D6AC;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F171D;
+    --card:#172128;
+    --ink:#E7ECE9;
+    --steel:#93A3A6;
+    --line:#2A363B;
+    --line-strong:#3A484D;
+    --navy:#0B141C;
+    --navy-2:#132C3E;
+    --on-navy:#E9EFEC;
+    --on-navy-muted:#8CA0A8;
+    --accent:#F2B705;
+    --accent-ink:#0F171D;
+    --ok-bg:#16261A;
+    --ok-line:#3A5A32;
+    --ok-ink:#B9D6AC;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:700;text-wrap:balance;letter-spacing:.005em;}
+  p{margin:0;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  ::selection{background:var(--accent);color:var(--accent-ink);}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  @media (max-width:640px){.wrap{padding:0 18px;}}
+
+  .section{padding:88px 0;}
+  .section--tight{padding:64px 0;}
+  @media (max-width:760px){
+    .section{padding:56px 0;}
+    .section--tight{padding:44px 0;}
+  }
+  .band-navy{background:var(--navy);color:var(--on-navy);}
+  .section-head{max-width:760px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);}
+  .section-head p{margin-top:14px;color:var(--steel);font-size:16px;max-width:62ch;}
+  .band-navy .section-head p{color:var(--on-navy-muted);}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--sans);font-weight:600;font-size:14.5px;
+    padding:13px 22px;border-radius:var(--radius);border:1px solid transparent;
+    text-decoration:none;line-height:1.2;white-space:nowrap;
+    transition:background-color .15s ease, border-color .15s ease, transform .1s ease, color .15s ease;
+  }
+  .btn--accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+  .btn--accent:hover{filter:brightness(1.06);}
+  .btn--ghost-navy{background:transparent;color:var(--on-navy);border-color:rgba(237,241,239,.35);}
+  .btn--ghost-navy:hover{background:rgba(237,241,239,.08);border-color:rgba(237,241,239,.6);}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-strong);}
+  .btn--ghost:hover{background:var(--card);border-color:var(--steel);}
+  .btn--outline-accent{background:transparent;color:var(--ink);border-color:var(--line-strong);}
+  .btn--outline-accent:hover{border-color:var(--accent);}
+  .btn--sm{padding:9px 14px;font-size:13px;}
+  .btn--full{width:100%;}
+  .btn:active{transform:translateY(1px);}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px) saturate(1.1);
+    -webkit-backdrop-filter:blur(10px) saturate(1.1);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;}
+  .brand__mark{width:38px;height:38px;border-radius:2px;background:var(--navy);flex-shrink:0;}
+  .brand__word{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.01em;color:var(--ink);line-height:1;}
+  .brand__sub{display:block;font-size:12px;color:var(--steel);margin-top:3px;}
+
+  .primary-nav{display:flex;gap:16px;list-style:none;margin:0;padding:0;}
+  .primary-nav a{
+    text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+    padding-bottom:3px;border-bottom:1px solid transparent;white-space:nowrap;
+  }
+  .primary-nav a:hover{border-bottom-color:var(--accent);}
+  .header-actions{display:flex;gap:10px;flex-shrink:0;}
+  @media (max-width:1180px){
+    .primary-nav{display:none;}
+  }
+  @media (max-width:640px){
+    .header-actions .btn--ghost{display:none;}
+    .brand__sub{display:none;}
+    .site-header .wrap{height:64px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:96px 0 84px;
+    background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:var(--on-navy);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--on-navy) 1px, transparent 1px),
+      linear-gradient(90deg, var(--on-navy) 1px, transparent 1px);
+    background-size:56px 56px;
+    opacity:.05;
+    pointer-events:none;
+    animation:grid-drift 46s linear infinite;
+  }
+  @keyframes grid-drift{
+    from{background-position:0 0, 0 0;}
+    to{background-position:56px 56px, 56px 56px;}
+  }
+  .hero__inner{position:relative;max-width:760px;}
+  .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;color:#fff;}
+  .hero__lead{margin-top:22px;font-size:18px;line-height:1.65;color:var(--on-navy-muted);max-width:56ch;}
+  .hero__actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .hero__badges{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 26px;}
+  .hero__badge{
+    display:flex;align-items:center;gap:9px;
+    font-family:var(--mono);font-size:12.5px;color:var(--on-navy-muted);
+  }
+  .hero__badge::before{content:"";width:7px;height:7px;background:var(--accent);flex-shrink:0;}
+
+  /* ---------- Audience ---------- */
+  .audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .audience-card{background:var(--card);padding:28px 24px;}
+  .audience-card h3{font-family:var(--sans);font-size:16.5px;font-weight:700;margin-bottom:10px;line-height:1.3;}
+  .audience-card p{font-size:14.5px;color:var(--steel);line-height:1.55;}
+  @media (max-width:900px){.audience-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.audience-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Stats ---------- */
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;}
+  .stat__value{font-family:var(--mono);font-size:clamp(24px,3vw,34px);font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
+  .stat__label{margin-top:8px;font-size:13.5px;color:var(--on-navy-muted);max-width:22ch;line-height:1.45;}
+  @media (max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);row-gap:32px;}}
+
+  /* ---------- Catalog ---------- */
+  .catalog-toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line);
+  }
+  .filter-group{display:flex;flex-wrap:wrap;gap:8px;}
+  .filter-btn{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    padding:8px 14px;border:1px solid var(--line-strong);background:var(--card);color:var(--steel);
+    border-radius:var(--radius);
+  }
+  .filter-btn:hover{border-color:var(--steel);color:var(--ink);}
+  .filter-btn.is-active{background:var(--navy);border-color:var(--navy);color:var(--on-navy);}
+  .size-select{
+    font-family:var(--mono);font-size:12.5px;color:var(--steel);
+    border:1px solid var(--line-strong);background:var(--card);border-radius:var(--radius);
+    padding:9px 12px;
+  }
+
+  .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;}
+  .product-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:border-color .15s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .product-card:hover{
+    border-color:var(--steel);
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px -20px rgba(11,20,28,.4);
+  }
+  .product-card__art{
+    position:relative;height:132px;background:var(--paper);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:16px 16px;
+  }
+  .product-card__art svg{width:64px;height:64px;color:var(--steel);}
+  .fan-blades{transform-box:fill-box;transform-origin:50% 50%;}
+  .product-card[data-category="fans"]:hover .fan-blades{animation:fan-spin 1.1s linear infinite;}
+  @keyframes fan-spin{to{transform:rotate(360deg);}}
+  .product-card__art::before,.product-card__art::after{
+    content:"";position:absolute;width:10px;height:10px;border-color:var(--line-strong);top:8px;
+    transition:transform .2s ease;
+  }
+  .product-card__art::before{left:8px;border-left:1px solid;border-top:1px solid;}
+  .product-card__art::after{right:8px;border-right:1px solid;border-top:1px solid;}
+  .product-card:hover .product-card__art::before{transform:translate(-3px,-3px);}
+  .product-card:hover .product-card__art::after{transform:translate(3px,-3px);}
+  .product-card__head{padding:20px 20px 4px;}
+  .product-card__cat{font-size:13px;color:var(--steel);}
+  .product-card__model{font-family:var(--mono);font-size:20px;font-weight:600;margin-top:8px;color:var(--ink);}
+  .product-card__name{font-size:14px;color:var(--steel);margin-top:6px;line-height:1.45;min-height:40px;}
+  .spec-table{width:100%;border-collapse:collapse;margin:14px 20px 0;width:calc(100% - 40px);font-family:var(--mono);font-size:12.5px;}
+  .spec-table tr{border-top:1px solid var(--line);}
+  .spec-table th,.spec-table td{padding:8px 0;text-align:left;font-weight:400;vertical-align:top;}
+  .spec-table th{color:var(--steel);width:46%;font-weight:400;}
+  .spec-table td{color:var(--ink);}
+  .product-card__foot{
+    margin-top:16px;padding:16px 20px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--paper);
+  }
+  .product-card__price{font-size:13px;color:var(--steel);}
+  .catalog-note{
+    margin-top:30px;font-size:13.5px;color:var(--steel);
+    border-left:2px solid var(--accent);padding-left:14px;max-width:62ch;
+  }
+
+  /* ---------- Terms ---------- */
+  .terms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .terms-card{background:var(--card);padding:26px 26px;}
+  .terms-card__label{font-size:13.5px;color:var(--steel);}
+  .terms-card__value{font-family:var(--sans);font-weight:600;font-size:17px;margin-top:10px;}
+  .terms-card__desc{font-size:14px;color:var(--steel);margin-top:8px;line-height:1.55;}
+  @media (max-width:700px){.terms-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Documents ---------- */
+  .doc-list{border-top:1px solid var(--line);}
+  .doc-row{
+    display:flex;align-items:center;gap:18px;
+    padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .doc-row__icon{
+    flex-shrink:0;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:9.5px;color:var(--steel);letter-spacing:.02em;
+  }
+  .doc-row__body{flex:1;min-width:0;}
+  .doc-row__title{font-size:15px;font-weight:600;}
+  .doc-row__meta{font-family:var(--mono);font-size:12px;color:var(--steel);margin-top:4px;}
+  @media (max-width:600px){
+    .doc-row{flex-wrap:wrap;}
+    .doc-row__body{order:2;flex-basis:100%;}
+  }
+
+  /* ---------- Stages ---------- */
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .stage{padding:0 22px 0 0;position:relative;}
+  .stage:not(:last-child)::after{
+    content:"→";position:absolute;right:-2px;top:2px;color:var(--on-navy-muted);font-family:var(--mono);
+  }
+  .stage h3{font-family:var(--sans);font-size:16.5px;font-weight:700;color:#fff;line-height:1.3;}
+  .stage p{font-size:14px;color:var(--on-navy-muted);margin-top:10px;line-height:1.55;}
+  @media (max-width:860px){
+    .stages{grid-template-columns:repeat(2,1fr);row-gap:32px;}
+    .stage:nth-child(2)::after{display:none;}
+    .stage:not(:last-child)::after{display:none;}
+  }
+  @media (max-width:520px){.stages{grid-template-columns:1fr;}}
+
+  /* ---------- Form ---------- */
+  .request-band{background:var(--navy);color:var(--on-navy);}
+  .request-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;}
+  @media (max-width:900px){.request-layout{grid-template-columns:1fr;gap:36px;}}
+  .request-intro h2{font-size:clamp(26px,3.2vw,36px);color:#fff;}
+  .request-intro p{margin-top:16px;color:var(--on-navy-muted);max-width:44ch;line-height:1.6;}
+  .request-intro__list{margin-top:28px;display:flex;flex-direction:column;gap:12px;}
+  .request-intro__list li{
+    list-style:none;display:flex;gap:10px;align-items:baseline;
+    font-family:var(--mono);font-size:13px;color:var(--on-navy-muted);
+  }
+  .request-intro__list li::before{content:"";width:6px;height:6px;background:var(--accent);flex-shrink:0;transform:translateY(-1px);}
+
+  .form-card{background:var(--card);border-radius:var(--radius);padding:30px;color:var(--ink);}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13.5px;color:var(--steel);margin-bottom:7px;}
+  .field input,.field select,.field textarea{
+    width:100%;border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:11px 13px;font-family:var(--sans);font-size:14.5px;background:var(--paper);color:var(--ink);
+    transition:border-color .15s ease, background-color .2s ease;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy-2);outline:none;}
+  .field textarea{resize:vertical;min-height:84px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+  .field.is-highlight input{background:#FFF7DC;border-color:var(--accent);}
+  .form-foot{font-size:12px;color:var(--steel);margin-top:6px;line-height:1.5;}
+
+  .success-panel{display:none;text-align:center;padding:30px 10px;}
+  .success-panel.is-visible{display:block;}
+  .success-panel__mark{
+    width:44px;height:44px;border:2px solid var(--ok-line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--ok-ink);background:var(--ok-bg);
+  }
+  .success-panel h3{font-size:19px;font-family:var(--sans);}
+  .success-panel p{margin-top:10px;color:var(--steel);font-size:14.5px;line-height:1.6;}
+  .success-panel__summary{
+    margin-top:18px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
+    font-family:var(--mono);font-size:12.5px;color:var(--steel);text-align:left;line-height:1.7;
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--navy);color:var(--on-navy-muted);padding:64px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(237,241,239,.12);}
+  @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;row-gap:36px;}}
+  @media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+  .footer-col h4{font-family:var(--sans);font-size:14.5px;color:var(--on-navy);margin-bottom:16px;font-weight:600;}
+  .footer-brand{font-family:var(--display);font-size:22px;color:#fff;font-weight:700;}
+  .footer-col p, .footer-col address{font-style:normal;font-size:13.5px;line-height:1.7;color:var(--on-navy-muted);}
+  .footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .footer-col li{font-size:13.5px;}
+  .footer-col a{text-decoration:none;font-size:13.5px;color:var(--on-navy-muted);border-bottom:1px solid transparent;}
+  .footer-col a:hover{border-bottom-color:var(--accent);color:var(--on-navy);}
+  .footer-legal{font-family:var(--mono);font-size:12px;color:var(--on-navy-muted);margin-top:20px;line-height:1.8;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    padding-top:22px;font-family:var(--mono);font-size:11px;color:var(--on-navy-muted);opacity:.7;
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+  .reveal.is-in{opacity:1;transform:none;}
+
+  .reveal-item{
+    opacity:0;transform:translateY(16px);
+    transition:opacity .45s ease, transform .45s ease;
+    transition-delay:calc(var(--i,0) * 60ms);
+  }
+  .reveal-item.is-in{opacity:1;transform:none;}
+
+  /* ---------- Scroll gauge (фирменный крючок) ---------- */
+  .scroll-gauge{
+    position:fixed;right:20px;bottom:20px;z-index:50;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:10px 12px 9px;background:var(--card);border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    box-shadow:0 12px 26px -16px rgba(11,20,28,.4);
+    opacity:0;transform:translateY(10px);
+    transition:opacity .3s ease, transform .3s ease;
+    pointer-events:none;
+  }
+  .scroll-gauge.is-visible{opacity:1;transform:none;}
+  .scroll-gauge svg{width:60px;height:60px;display:block;}
+  .gauge-face{fill:var(--paper);stroke:var(--line-strong);stroke-width:2;}
+  .gauge-tick{stroke:var(--steel);stroke-width:1.6;}
+  .gauge-tick--major{stroke:var(--ink);stroke-width:2.2;}
+  .gauge-needle line{stroke:var(--accent);stroke-width:3;stroke-linecap:round;}
+  .gauge-needle{transition:transform .15s ease-out;}
+  .gauge-hub{fill:var(--navy);}
+  .gauge-readout{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .gauge-unit{font-family:var(--mono);font-size:10px;color:var(--steel);}
+  .gauge-label{font-family:var(--sans);font-size:10px;color:var(--steel);text-align:center;line-height:1.3;margin-top:1px;}
+  @media (max-width:680px){.scroll-gauge{display:none;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .reveal-item{opacity:1;transform:none;transition:none;transition-delay:0s;}
+    .hero::before{animation:none;}
+    .fan-blades{animation:none;}
+    .gauge-needle{transition:none;}
+    .scroll-gauge{transition:none;}
+    *{scroll-behavior:auto !important;}
+  }
+  html{scroll-behavior:smooth;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" fill="var(--navy)"/>
+        <line x1="7" y1="27" x2="27" y2="7" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="14" y1="31" x2="31" y2="14" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="21" y1="34" x2="34" y2="21" stroke="var(--accent)" stroke-width="2"/>
+      </svg>
+      <span>
+        <span class="brand__word">Термовент</span>
+        <span class="brand__sub">производство вент. оборудования</span>
+      </span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <ul class="primary-nav">
+        <li><a href="#catalog">Продукция</a></li>
+        <li><a href="#production">О производстве</a></li>
+        <li><a href="#supply">Для снабжения</a></li>
+        <li><a href="#documents">Документы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="btn btn--ghost" id="pdf-btn"><span class="long">Скачать</span> каталог PDF</button>
+      <a class="btn btn--accent" href="#request">Запросить КП</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Оффер-экран -->
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <h1>Поставляем оборудование напрямую с производства — без посредников и наценки за перепродажу</h1>
+      <p class="hero__lead">Полный цикл: от расчёта спецификации под ваш объект до отгрузки с полным пакетом документов. Работаем по договору, с сертификатами соответствия и сроками изготовления, зафиксированными на бумаге.</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="#request">Запросить коммерческое предложение</a>
+        <a class="btn btn--ghost-navy" href="#catalog">Смотреть каталог</a>
+      </div>
+      <div class="hero__badges">
+        <span class="hero__badge">Работа по договору</span>
+        <span class="hero__badge">Сертификаты ГОСТ Р и ТР ТС</span>
+        <span class="hero__badge">Сроки фиксируются в договоре</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Для кого работаем -->
+  <section class="section reveal" id="audience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Работаем с теми, кому важны сроки и характеристики, а не обещания</h2>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <h3>Строительные компании</h3>
+          <p>Поставка вентиляционных систем под проект: расчёт по вашей спецификации и отгрузка к сроку монтажа.</p>
+        </div>
+        <div class="audience-card">
+          <h3>ЖКХ и управляющие компании</h3>
+          <p>Замена и модернизация вентиляционного оборудования в жилом и коммунальном фонде, поставка по контракту.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Промышленные объекты</h3>
+          <p>Вентиляционное и воздухоочистное оборудование для цехов, складов и производственных линий.</p>
+        </div>
+        <div class="audience-card">
+          <h3>Монтажные и инжиниринговые организации</h3>
+          <p>Партнёрские условия: отгрузка партиями под график монтажа, техническая поддержка на этапе проекта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О производстве в цифрах -->
+  <section class="section section--tight band-navy reveal" id="production">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat__value" data-count data-to="8400" data-format="space" data-suffix=" м²">8 400 м²</div>
+          <div class="stat__label">Производственная площадь завода</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value" data-count data-to="60000" data-format="space" data-suffix=" ед./год">60 000 ед./год</div>
+          <div class="stat__label">Годовая производственная мощность</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value" data-count data-to="2009" data-format="plain">2009</div>
+          <div class="stat__label">Год основания — 17 лет на рынке</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">ГОСТ Р · ISO 9001 · ТР ТС</div>
+          <div class="stat__label">Действующие сертификаты и декларации</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Каталог продукции -->
+  <section class="section reveal" id="catalog">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Продукция с полными техническими характеристиками — без звонка менеджеру</h2>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-group" id="filter-group">
+          <button type="button" class="filter-btn is-active" data-filter="all">Все категории</button>
+          <button type="button" class="filter-btn" data-filter="fans">Вентиляторы</button>
+          <button type="button" class="filter-btn" data-filter="ahu">Приточно-вытяжные установки</button>
+          <button type="button" class="filter-btn" data-filter="ducts">Воздуховоды и фасонные части</button>
+          <button type="button" class="filter-btn" data-filter="valves">Клапаны и заслонки</button>
+        </div>
+        <select class="size-select" aria-label="Фильтр по типоразмеру">
+          <option>Типоразмер — любой</option>
+          <option>№ 4 – № 8</option>
+          <option>№ 9 – № 12.5</option>
+          <option>Ø 300 – Ø 500</option>
+          <option>Индивидуальный</option>
+        </select>
+      </div>
+
+      <div class="catalog-grid" id="catalog-grid">
+
+        <article class="product-card" data-category="fans">
+          <div class="product-card__art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <g class="fan-blades">
+                <circle cx="32" cy="32" r="6"/>
+                <g stroke-linecap="round">
+                  <path d="M32 26 C24 20 20 12 26 6"/>
+                  <path d="M38 32 C46 26 54 26 58 34"/>
+                  <path d="M32 38 C36 48 32 56 22 56"/>
+                  <path d="M26 32 C18 36 10 34 8 26"/>
+                </g>
+              </g>
+              <circle cx="32" cy="32" r="22" stroke-dasharray="2 3" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="product-card__head">
+            <span class="product-card__cat">Вентиляторы промышленные</span>
+            <h3 class="product-card__model">ТВ-РВ-12.5</h3>
+            <p class="product-card__name">Вентилятор радиальный промышленного исполнения, общего назначения</p>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Материал</th><td>сталь оцинкованная, 2 мм</td></tr>
+              <tr><th>Типоразмер</th><td>№ 12.5</td></tr>
+              <tr><th>Производительность</th><td>до 45 000 м³/ч</td></tr>
+              <tr><th>Вес</th><td>340 кг</td></tr>
+            </tbody>
+          </table>
+          <div class="product-card__foot">
+            <span class="product-card__price">Цена — по запросу</span>
+            <button type="button" class="btn btn--outline-accent btn--sm" data-product="ТВ-РВ-12.5" data-category="Вентиляторы промышленные">Быстрый расчёт КП</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="fans">
+          <div class="product-card__art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="14" y="24" width="36" height="16" rx="1"/>
+              <g class="fan-blades">
+                <circle cx="32" cy="32" r="6"/>
+                <path d="M20 32h6M38 32h6" stroke-linecap="round"/>
+              </g>
+              <path d="M8 32h6M50 32h6" stroke-dasharray="2 3" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="product-card__head">
+            <span class="product-card__cat">Вентиляторы промышленные</span>
+            <h3 class="product-card__model">ТВ-ОВ-06 Ex</h3>
+            <p class="product-card__name">Вентилятор осевой во взрывозащищённом исполнении</p>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Материал</th><td>сталь конструкционная</td></tr>
+              <tr><th>Типоразмер</th><td>№ 6</td></tr>
+              <tr><th>Производительность</th><td>до 8 200 м³/ч</td></tr>
+              <tr><th>Вес</th><td>78 кг</td></tr>
+            </tbody>
+          </table>
+          <div class="product-card__foot">
+            <span class="product-card__price">Цена — по запросу</span>
+            <button type="button" class="btn btn--outline-accent btn--sm" data-product="ТВ-ОВ-06 Ex" data-category="Вентиляторы промышленные">Быстрый расчёт КП</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="ahu">
+          <div class="product-card__art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="12" y="18" width="40" height="28" rx="1"/>
+              <line x1="12" y1="28" x2="52" y2="28"/>
+              <line x1="12" y1="36" x2="52" y2="36"/>
+              <path d="M4 24l8 4-8 4" stroke-linejoin="round"/>
+              <path d="M60 40l-8-4 8-4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="product-card__head">
+            <span class="product-card__cat">Приточно-вытяжные установки</span>
+            <h3 class="product-card__model">ТВ-ПВУ-5000Р</h3>
+            <p class="product-card__name">Приточно-вытяжная установка с рекуперацией тепла</p>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Материал</th><td>оцинк. сталь, изоляция 25 мм</td></tr>
+              <tr><th>Типоразмер</th><td>5000</td></tr>
+              <tr><th>Производительность</th><td>до 5 000 м³/ч</td></tr>
+              <tr><th>Вес</th><td>620 кг</td></tr>
+            </tbody>
+          </table>
+          <div class="product-card__foot">
+            <span class="product-card__price">Цена — по запросу</span>
+            <button type="button" class="btn btn--outline-accent btn--sm" data-product="ТВ-ПВУ-5000Р" data-category="Приточно-вытяжные установки">Быстрый расчёт КП</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="ducts">
+          <div class="product-card__art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <ellipse cx="16" cy="32" rx="6" ry="14"/>
+              <ellipse cx="48" cy="32" rx="6" ry="14"/>
+              <line x1="16" y1="18" x2="48" y2="18"/>
+              <line x1="16" y1="46" x2="48" y2="46"/>
+              <path d="M22 26q4 2 0 4M28 24q4 2 0 4M34 26q4 2 0 4M40 24q4 2 0 4" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="product-card__head">
+            <span class="product-card__cat">Воздуховоды и фасонные части</span>
+            <h3 class="product-card__model">ТВ-СВ-500</h3>
+            <p class="product-card__name">Воздуховод спирально-навивной круглого сечения</p>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Материал</th><td>сталь оцинкованная, 0.7 мм</td></tr>
+              <tr><th>Размеры</th><td>Ø 500 × 3000 мм</td></tr>
+              <tr><th>Производительность</th><td>по проекту</td></tr>
+              <tr><th>Вес</th><td>14.2 кг / секция</td></tr>
+            </tbody>
+          </table>
+          <div class="product-card__foot">
+            <span class="product-card__price">Цена — по запросу</span>
+            <button type="button" class="btn btn--outline-accent btn--sm" data-product="ТВ-СВ-500" data-category="Воздуховоды и фасонные части">Быстрый расчёт КП</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="valves">
+          <div class="product-card__art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="12" y="16" width="40" height="32" rx="1"/>
+              <line x1="18" y1="22" x2="46" y2="42"/>
+              <line x1="46" y1="22" x2="18" y2="42" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="product-card__head">
+            <span class="product-card__cat">Клапаны и заслонки</span>
+            <h3 class="product-card__model">ТВ-КОМ-800/500</h3>
+            <p class="product-card__name">Клапан огнезадерживающий, предел огнестойкости EI 90</p>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Материал</th><td>сталь, EI 90</td></tr>
+              <tr><th>Размеры</th><td>800 × 500 мм</td></tr>
+              <tr><th>Производительность</th><td>по проекту</td></tr>
+              <tr><th>Вес</th><td>46 кг</td></tr>
+            </tbody>
+          </table>
+          <div class="product-card__foot">
+            <span class="product-card__price">Цена — по запросу</span>
+            <button type="button" class="btn btn--outline-accent btn--sm" data-product="ТВ-КОМ-800/500" data-category="Клапаны и заслонки">Быстрый расчёт КП</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="valves">
+          <div class="product-card__art">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="32" cy="32" r="18"/>
+              <line x1="20" y1="24" x2="44" y2="40"/>
+              <circle cx="32" cy="32" r="2.4" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="product-card__head">
+            <span class="product-card__cat">Клапаны и заслонки</span>
+            <h3 class="product-card__model">ТВ-ЗВР-400</h3>
+            <p class="product-card__name">Заслонка воздушная регулирующая, ручной или электропривод</p>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Материал</th><td>сталь оцинкованная</td></tr>
+              <tr><th>Размеры</th><td>Ø 400 мм</td></tr>
+              <tr><th>Производительность</th><td>по проекту</td></tr>
+              <tr><th>Вес</th><td>9.8 кг</td></tr>
+            </tbody>
+          </table>
+          <div class="product-card__foot">
+            <span class="product-card__price">Цена — по запросу</span>
+            <button type="button" class="btn btn--outline-accent btn--sm" data-product="ТВ-ЗВР-400" data-category="Клапаны и заслонки">Быстрый расчёт КП</button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="catalog-note">Все характеристики указаны в спецификации. Точную цену под ваш объём рассчитываем индивидуально — обычно в течение рабочего дня.</p>
+    </div>
+  </section>
+
+  <!-- Условия работы для B2B -->
+  <section class="section reveal" id="supply">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Условия для постоянных партнёров и разовых заказов</h2>
+      </div>
+      <div class="terms-grid">
+        <div class="terms-card">
+          <div class="terms-card__label">Минимальная партия</div>
+          <div class="terms-card__value">от 1 ед. — типовые модели</div>
+          <p class="terms-card__desc">От 10 единиц — при индивидуальной спецификации под объект.</p>
+        </div>
+        <div class="terms-card">
+          <div class="terms-card__label">Сроки изготовления</div>
+          <div class="terms-card__value">5–20 рабочих дней</div>
+          <p class="terms-card__desc">Точный срок зависит от позиции и объёма, фиксируется в договоре.</p>
+        </div>
+        <div class="terms-card">
+          <div class="terms-card__label">Отгрузка и доставка</div>
+          <div class="terms-card__value">По РФ и странам ЕАЭС</div>
+          <p class="terms-card__desc">Самовывоз со склада или отгрузка транспортной компанией по регионам.</p>
+        </div>
+        <div class="terms-card">
+          <div class="terms-card__label">Оплата</div>
+          <div class="terms-card__value">100% предоплата / отсрочка</div>
+          <p class="terms-card__desc">Отсрочка до 30 дней — для партнёров с историей заказов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Документы и сертификаты -->
+  <section class="section reveal" id="documents">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Документы для вашей закупки и тендерной отчётности — скачиваются без регистрации</h2>
+      </div>
+      <div class="doc-list">
+        <div class="doc-row">
+          <div class="doc-row__icon">PDF</div>
+          <div class="doc-row__body">
+            <div class="doc-row__title">Сертификат соответствия ГОСТ Р</div>
+            <div class="doc-row__meta">PDF · 1.8 МБ</div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm">Скачать</button>
+        </div>
+        <div class="doc-row">
+          <div class="doc-row__icon">PDF</div>
+          <div class="doc-row__body">
+            <div class="doc-row__title">Декларация о соответствии ТР ТС 010/2011</div>
+            <div class="doc-row__meta">PDF · 2.1 МБ</div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm">Скачать</button>
+        </div>
+        <div class="doc-row">
+          <div class="doc-row__icon">PDF</div>
+          <div class="doc-row__body">
+            <div class="doc-row__title">Сертификат системы менеджмента качества ISO 9001</div>
+            <div class="doc-row__meta">PDF · 1.2 МБ</div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm">Скачать</button>
+        </div>
+        <div class="doc-row">
+          <div class="doc-row__icon">PDF</div>
+          <div class="doc-row__body">
+            <div class="doc-row__title">Технический паспорт изделия (шаблон)</div>
+            <div class="doc-row__meta">PDF · 640 КБ</div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm">Скачать</button>
+        </div>
+        <div class="doc-row">
+          <div class="doc-row__icon">PDF</div>
+          <div class="doc-row__body">
+            <div class="doc-row__title">Протокол испытаний на огнестойкость (клапаны КОМ)</div>
+            <div class="doc-row__meta">PDF · 3.4 МБ</div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm">Скачать</button>
+        </div>
+        <div class="doc-row">
+          <div class="doc-row__icon">XLS</div>
+          <div class="doc-row__body">
+            <div class="doc-row__title">Актуальный прайс-лист</div>
+            <div class="doc-row__meta">XLSX · 96 КБ</div>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm">Скачать</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Этапы сотрудничества -->
+  <section class="section band-navy reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Как проходит заказ: от заявки до отгрузки</h2>
+      </div>
+      <div class="stages">
+        <div class="stage">
+          <h3>Заявка с сайта</h3>
+          <p>Вы оставляете заявку с указанием позиции, категории и объёма закупки.</p>
+        </div>
+        <div class="stage">
+          <h3>Расчёт и коммерческое предложение</h3>
+          <p>Рассчитываем стоимость и сроки изготовления, высылаем КП с полной спецификацией.</p>
+        </div>
+        <div class="stage">
+          <h3>Согласование спецификации и договор</h3>
+          <p>Уточняем технические параметры под ваш объект и подписываем договор поставки.</p>
+        </div>
+        <div class="stage">
+          <h3>Изготовление и отгрузка</h3>
+          <p>Изготавливаем и отгружаем в срок, зафиксированный в договоре, с полным пакетом документов.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма запроса КП -->
+  <section class="section request-band" id="request">
+    <div class="wrap">
+      <div class="request-layout">
+        <div class="request-intro">
+          <h2>Оставьте заявку — рассчитаем стоимость под вашу спецификацию и пришлём КП</h2>
+          <p>Заявка попадает напрямую в отдел продаж вместе с запрошенной позицией — перезваниваем с готовым расчётом, а не с уточняющими вопросами.</p>
+          <ul class="request-intro__list">
+            <li>Ответ в течение рабочего дня</li>
+            <li>Расчёт по вашей спецификации</li>
+            <li>Договор и полный пакет документов</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="request-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-company">Компания</label>
+                <input type="text" id="f-company" name="company" required placeholder="ООО «Ваша компания»">
+              </div>
+              <div class="field">
+                <label for="f-contact">Контактное лицо</label>
+                <input type="text" id="f-contact" name="contact" required placeholder="Имя и должность">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-reach">Телефон или e-mail</label>
+                <input type="text" id="f-reach" name="reach" required placeholder="+7 (000) 000-00-00">
+              </div>
+              <div class="field">
+                <label for="f-category">Категория</label>
+                <select id="f-category" name="category">
+                  <option>Вентиляторы промышленные</option>
+                  <option>Приточно-вытяжные установки</option>
+                  <option>Воздуховоды и фасонные части</option>
+                  <option>Клапаны и заслонки</option>
+                  <option>Другое / не знаю точно</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-model">Конкретная модель (если знаете)</label>
+              <input type="text" id="f-model" name="model" placeholder="Например, ТВ-РВ-12.5">
+            </div>
+            <div class="field">
+              <label for="f-volume">Объём закупки</label>
+              <input type="text" id="f-volume" name="volume" placeholder="Например, 20 шт. или под объект">
+            </div>
+            <div class="field">
+              <label for="f-comment">Комментарий</label>
+              <textarea id="f-comment" name="comment" placeholder="Особенности объекта, сроки, дополнительные требования"></textarea>
+            </div>
+            <button type="submit" class="btn btn--accent btn--full">Отправить запрос на расчёт</button>
+            <p class="form-foot">Отправляя заявку, вы соглашаетесь на обработку контактных данных для подготовки коммерческого предложения.</p>
+          </form>
+
+          <div class="success-panel" id="success-panel">
+            <div class="success-panel__mark" aria-hidden="true">✓</div>
+            <h3>Заявка отправлена</h3>
+            <p>Отдел продаж свяжется с вами в течение рабочего дня для уточнения деталей и расчёта КП.</p>
+            <div class="success-panel__summary" id="success-summary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Футер -->
+<footer class="site-footer" id="contacts">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">Термовент</div>
+        <p style="margin-top:14px;">Производство промышленного вентиляционного оборудования: вентиляторы, приточно-вытяжные установки, воздуховоды, клапаны и заслонки.</p>
+        <div class="footer-legal">
+          ООО «Термовент Инжиниринг»<br>
+          ИНН 6234098765 · ОГРН 1096234012345<br>
+          Адрес производства:<br>
+          413100, Саратовская обл., г. Энгельс,<br>
+          промзона Северная, д. 14, стр. 2
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Отдел продаж</h4>
+        <ul>
+          <li>+7 (000) 000-00-01</li>
+          <li>sales@example.ru</li>
+          <li>Пн–Пт, 8:00–17:00</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Отдел снабжения</h4>
+        <ul>
+          <li>+7 (000) 000-00-02</li>
+          <li>snab@example.ru</li>
+          <li>Закупки сырья и комплектующих</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="#documents">Сертификаты и декларации</a></li>
+          <li><a href="#supply">Условия сотрудничества</a></li>
+          <li><a href="#catalog">Каталог продукции</a></li>
+          <li><a href="#">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ООО «Термовент Инжиниринг». Все права защищены.</span>
+      <span>Сайт разработан xxvii</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scroll-gauge" id="scroll-gauge" aria-hidden="true">
+  <svg viewBox="0 0 100 100">
+    <circle class="gauge-face" cx="50" cy="50" r="44"/>
+    <g class="gauge-ticks">
+      <line class="gauge-tick gauge-tick--major" x1="50" y1="9" x2="50" y2="16" transform="rotate(-125 50 50)"/>
+      <line class="gauge-tick" x1="50" y1="9" x2="50" y2="16" transform="rotate(-62.5 50 50)"/>
+      <line class="gauge-tick gauge-tick--major" x1="50" y1="9" x2="50" y2="16" transform="rotate(0 50 50)"/>
+      <line class="gauge-tick" x1="50" y1="9" x2="50" y2="16" transform="rotate(62.5 50 50)"/>
+      <line class="gauge-tick gauge-tick--major" x1="50" y1="9" x2="50" y2="16" transform="rotate(125 50 50)"/>
+    </g>
+    <g class="gauge-needle" id="gauge-needle" transform="rotate(-125 50 50)">
+      <line x1="50" y1="50" x2="50" y2="20"/>
+    </g>
+    <circle class="gauge-hub" cx="50" cy="50" r="4.5"/>
+  </svg>
+  <div><span class="gauge-readout" id="gauge-value">0</span><span class="gauge-unit">%</span></div>
+  <div class="gauge-label">Прогресс<br>страницы</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Header PDF button — scrolls to catalog (mockup: no real file)
+  var pdfBtn = document.getElementById('pdf-btn');
+  if (pdfBtn) {
+    pdfBtn.addEventListener('click', function(){
+      var el = document.getElementById('catalog');
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+
+  // Catalog category filter
+  var filterGroup = document.getElementById('filter-group');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
+  if (filterGroup) {
+    filterGroup.addEventListener('click', function(e){
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      filterGroup.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = (f === 'all') || (card.getAttribute('data-category') === f);
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  }
+
+  // Quick-quote buttons prefill the request form
+  var categorySelect = document.getElementById('f-category');
+  var modelField = document.getElementById('f-model');
+  document.querySelectorAll('[data-product]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var product = btn.getAttribute('data-product');
+      var category = btn.getAttribute('data-category');
+      if (modelField) modelField.value = product;
+      if (categorySelect && category) {
+        Array.prototype.forEach.call(categorySelect.options, function(opt){
+          if (opt.text === category) categorySelect.value = category;
+        });
+      }
+      var target = document.getElementById('request');
+      if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      var field = modelField ? modelField.closest('.field') : null;
+      if (field) {
+        field.classList.add('is-highlight');
+        setTimeout(function(){ field.classList.remove('is-highlight'); }, 1600);
+      }
+    });
+  });
+
+  // Fake form submission
+  var form = document.getElementById('request-form');
+  var successPanel = document.getElementById('success-panel');
+  var successSummary = document.getElementById('success-summary');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var company = document.getElementById('f-company').value.trim();
+      var category = document.getElementById('f-category').value;
+      var model = document.getElementById('f-model').value.trim();
+      if (successSummary) {
+        successSummary.innerHTML =
+          'Компания: ' + (company || '—') + '<br>' +
+          'Категория: ' + (category || '—') + '<br>' +
+          'Позиция: ' + (model || 'уточняется менеджером');
+      }
+      form.style.display = 'none';
+      if (successPanel) successPanel.classList.add('is-visible');
+    });
+  }
+
+  // Generic "reveal once visible" helper, backs both the section fade-in
+  // and the staggered card reveal below.
+  function onceInView(selector, onEnter, threshold){
+    var els = document.querySelectorAll(selector);
+    if (!els.length) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if (entry.isIntersecting) {
+            onEnter(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold: threshold || 0.12});
+      els.forEach(function(el){ io.observe(el); });
+    } else {
+      els.forEach(onEnter);
+    }
+  }
+
+  // Section-level fade + rise
+  onceInView('.reveal', function(el){ el.classList.add('is-in'); });
+
+  // Card-level "conveyor" stagger: cards inside a grid appear one after
+  // another, like positions coming off a production line, instead of all
+  // at once.
+  function initStagger(parentSelector, itemSelector){
+    document.querySelectorAll(parentSelector).forEach(function(parent){
+      var items = parent.querySelectorAll(itemSelector);
+      items.forEach(function(el, i){
+        el.classList.add('reveal-item');
+        el.style.setProperty('--i', i);
+      });
+    });
+  }
+  initStagger('.audience-grid', '.audience-card');
+  initStagger('.catalog-grid', '.product-card');
+  initStagger('.terms-grid', '.terms-card');
+  initStagger('.stats-grid', '.stat');
+  initStagger('.stages', '.stage');
+  initStagger('.doc-list', '.doc-row');
+  onceInView('.reveal-item', function(el){ el.classList.add('is-in'); });
+
+  // Production-figures count-up: numbers climb to their target once the
+  // "О производстве в цифрах" strip enters view.
+  function formatThousands(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function formatCount(value, format){
+    return format === 'space' ? formatThousands(value) : String(value);
+  }
+  function animateCount(el){
+    var to = parseInt(el.getAttribute('data-to'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var format = el.getAttribute('data-format');
+    var duration = 1100;
+    var start = null;
+    function step(ts){
+      if (start === null) start = ts;
+      var progress = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.round(to * eased);
+      el.textContent = formatCount(current, format) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = formatCount(to, format) + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  onceInView('[data-count]', function(el){
+    var to = parseInt(el.getAttribute('data-to'), 10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var format = el.getAttribute('data-format');
+    if (prefersReducedMotion) {
+      el.textContent = formatCount(to, format) + suffix;
+    } else {
+      animateCount(el);
+    }
+  }, 0.4);
+
+  // Scroll gauge — фирменный крючок: индикатор прогресса прокрутки,
+  // оформленный как стрелочный прибор (манометр/расходомер), а не
+  // типовая полоса прогресса.
+  var gaugeEl = document.getElementById('scroll-gauge');
+  var gaugeNeedle = document.getElementById('gauge-needle');
+  var gaugeValue = document.getElementById('gauge-value');
+  var GAUGE_MIN = -125, GAUGE_MAX = 125;
+  function updateGauge(){
+    if (!gaugeEl) return;
+    var doc = document.documentElement;
+    var scrollTop = window.pageYOffset || doc.scrollTop || 0;
+    var scrollable = doc.scrollHeight - doc.clientHeight;
+    var pct = scrollable > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollable) * 100)) : 0;
+    var deg = GAUGE_MIN + (GAUGE_MAX - GAUGE_MIN) * (pct / 100);
+    if (gaugeNeedle) gaugeNeedle.setAttribute('transform', 'rotate(' + deg.toFixed(1) + ' 50 50)');
+    if (gaugeValue) gaugeValue.textContent = Math.round(pct);
+    gaugeEl.classList.toggle('is-visible', scrollTop > 80);
+  }
+  if (gaugeEl) {
+    window.addEventListener('scroll', updateGauge, {passive:true});
+    window.addEventListener('resize', updateGauge);
+    updateGauge();
+  }
+})();
+</script>
+</body>
+</html>

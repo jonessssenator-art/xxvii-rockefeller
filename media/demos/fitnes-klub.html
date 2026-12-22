@@ -1,0 +1,1748 @@
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pulse Fit</title>
+<style>
+  :root{
+    --bg:#0b0d10;
+    --bg-alt:#101319;
+    --surface:#15181d;
+    --surface-2:#1b1f26;
+    --border:rgba(255,255,255,.09);
+    --border-strong:rgba(255,255,255,.18);
+    --text:#f2f4f5;
+    --text-muted:#9aa4b2;
+    --text-faint:#5c6470;
+    --accent:#3d6bff;
+    --accent-2:#7d9dff;
+    --accent-soft:rgba(61,107,255,.15);
+    --success:#45d483;
+    --success-soft:rgba(69,212,131,.14);
+    --danger:#ff6a4d;
+    --danger-soft:rgba(255,106,77,.14);
+    --warning:#ffb648;
+    --warning-soft:rgba(255,182,72,.14);
+
+    --font-display:'Unbounded', 'Arial Black', sans-serif;
+    --font-body:'Golos Text', 'Segoe UI', sans-serif;
+    --font-mono:'JetBrains Mono', 'Courier New', monospace;
+
+    --container:1200px;
+    --pad-inline:clamp(1.25rem, 4vw, 3rem);
+    --radius-s:8px;
+    --radius-m:14px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  img{max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  button{font-family:inherit;cursor:pointer;}
+  input,select{font-family:inherit;font-size:1rem;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:800;
+    line-height:1.08;
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{
+    max-width:var(--container);
+    margin-inline:auto;
+    padding-inline:var(--pad-inline);
+    position:relative;
+    z-index:1;
+  }
+
+  .section-head{
+    display:flex;
+    flex-direction:column;
+    gap:.9rem;
+    max-width:44rem;
+    margin-bottom:clamp(2.25rem, 5vw, 3.5rem);
+  }
+  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.75rem);}
+  .section-head p{color:var(--text-muted);font-size:1.05rem;max-width:38rem;}
+
+  section{scroll-margin-top:92px;}
+
+  .panel{
+    padding-block:clamp(3.5rem, 7vw, 6rem);
+  }
+  .panel--alt{background:var(--bg-alt);border-block:1px solid var(--border);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.5rem;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:.95rem;
+    padding:.85rem 1.5rem;
+    border-radius:999px;
+    border:1px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:var(--accent-2);}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border-strong);}
+  .btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2);}
+  .btn-block{width:100%;white-space:normal;text-align:center;}
+  .btn-mini {
+    font-family:var(--font-body);
+    font-size:.82rem;
+    padding:.5rem .8rem;
+    border-radius:6px;
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    color:var(--text);
+    transition:background .15s ease, border-color .15s ease;
+    font-weight:600;
+  }
+  .btn-mini:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2);}
+
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(11,13,16,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1.5rem;
+    padding-block:1rem;
+  }
+  .logo{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+    font-family:var(--font-display);
+  }
+  .logo__mark{font-size:1.3rem;font-weight:800;letter-spacing:.02em;}
+  .logo__mark span{color:var(--accent-2);}
+  .logo__sub {
+    font-family:var(--font-body);
+    font-size:.74rem;
+    color:var(--text-faint);
+    margin-top:.2rem;
+    white-space:nowrap;
+  }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:1.9rem;
+    font-size:.92rem;
+    color:var(--text-muted);
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-right{display:flex;align-items:center;gap:.75rem;}
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:1px solid var(--border-strong);
+    border-radius:8px;
+    padding:.5rem .7rem;
+    color:var(--text);
+  }
+
+  @media (max-width:860px){
+    .nav-links{
+      position:absolute;
+      top:100%;
+      left:0;right:0;
+      background:var(--bg-alt);
+      border-bottom:1px solid var(--border);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:1.25rem var(--pad-inline);
+      gap:1rem;
+      display:none;
+    }
+    header.nav-open .nav-links{display:flex;}
+    .nav-toggle{display:inline-flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding-block:clamp(3rem, 8vw, 5.5rem);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(60% 55% at 82% 20%, rgba(61,107,255,.25), transparent 60%),
+      radial-gradient(45% 40% at 100% 100%, rgba(61,107,255,.14), transparent 65%);
+  }
+  .hero-grid{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:clamp(2rem, 5vw, 3.5rem);
+    align-items:center;
+  }
+  @media (max-width:920px){.hero-grid{grid-template-columns:1fr;}}
+
+  .hero h1{
+    font-size:clamp(2.5rem, 5.4vw, 4.4rem);
+    letter-spacing:-0.02em;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--accent-2);
+  }
+  .hero p{
+    margin-top:1.4rem;
+    font-size:clamp(1.02rem, 1.6vw, 1.2rem);
+    color:var(--text-muted);
+    max-width:34rem;
+  }
+  .hero-cta{
+    margin-top:2.2rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .hero-cta .btn-primary{padding:1rem 1.9rem;font-size:1rem;}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:var(--radius-m);
+    background:
+      linear-gradient(155deg, #1c2534 0%, #0d1016 55%, #0a0c10 100%);
+    border:1px solid var(--border);
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+  }
+  .hero-visual svg.pulse-line{
+    position:absolute;
+    top:38%;
+    left:-5%;
+    width:110%;
+    height:auto;
+    stroke:var(--accent-2);
+    opacity:.85;
+  }
+  .pulse-path{
+    fill:none;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 3.6s ease-out forwards, glow 2.6s ease-in-out 3.6s infinite;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes glow{
+    0%,100%{opacity:.6;}
+    50%{opacity:1;}
+  }
+  .hero-chips{
+    position:relative;
+    z-index:1;
+    display:flex;
+    gap:.7rem;
+    flex-wrap:wrap;
+    padding:1.25rem;
+  }
+  .chip{
+    background:rgba(21,24,29,.75);
+    backdrop-filter:blur(6px);
+    border:1px solid var(--border-strong);
+    border-radius:10px;
+    padding:.7rem .9rem;
+    font-family:var(--font-body);
+  }
+  .chip b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:1.25rem;
+    color:var(--text);
+    font-variant-numeric:tabular-nums;
+  }
+  .chip span {font-size:.78rem;color:var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .pulse-path{animation:none;stroke-dashoffset:0;}
+  }
+
+  /* ---------- Directions ---------- */
+  .cards-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:1.1rem;
+  }
+  .dir-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:1.6rem;
+    display:flex;
+    flex-direction:column;
+    gap:.7rem;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .dir-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .dir-card h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;}
+  .dir-card p{color:var(--text-muted);font-size:.92rem;}
+
+  @media (prefers-reduced-motion:reduce){.dir-card:hover{transform:none;}}
+
+  /* ---------- Schedule ---------- */
+  .legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:1.2rem;
+    margin-bottom:1.6rem;
+    font-family:var(--font-body);
+    font-size:.85rem;
+    color:var(--text-muted);
+  }
+  .legend li{display:flex;align-items:center;gap:.45rem;}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .dot--free{background:var(--success);}
+  .dot--full{background:var(--danger);}
+  .dot--open{background:var(--warning);}
+
+  .gym-banner{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:1.1rem 1.4rem;
+    margin-bottom:1.8rem;
+  }
+  .gym-banner p{margin:0;font-size:.94rem;color:var(--text-muted);}
+  .gym-banner strong{color:var(--text);}
+  .badge {
+    font-family:var(--font-body);
+    font-size:.8rem;
+    color:var(--success);
+    background:var(--success-soft);
+    border:1px solid rgba(69,212,131,.35);
+    border-radius:999px;
+    padding:.35rem .75rem;
+    white-space:nowrap;
+    font-weight:600;
+  }
+
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.6rem;
+    margin-bottom:1.6rem;
+  }
+  .filter-btn{
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text-muted);
+    border-radius:999px;
+    padding:.55rem 1.1rem;
+    font-size:.88rem;
+    transition:all .15s ease;
+  }
+  .filter-btn[data-active="true"]{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .filter-btn:not([data-active="true"]):hover{border-color:var(--accent-2);color:var(--text);}
+
+  .schedule-scroll{overflow-x:auto;padding-bottom:.5rem;}
+  .schedule-grid{
+    display:flex;
+    gap:1rem;
+    min-width:min-content;
+  }
+  .day-col{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    min-width:230px;
+    flex:1 0 230px;
+    display:flex;
+    flex-direction:column;
+  }
+  .day-col__head {
+    padding:.9rem 1rem;
+    border-bottom:1px solid var(--border);
+    font-family:var(--font-body);
+    font-size:.92rem;
+    color:var(--text-muted);
+    font-weight:600;
+  }
+  .day-col__list{
+    padding:.75rem;
+    display:flex;
+    flex-direction:column;
+    gap:.6rem;
+  }
+  .session{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-s);
+    padding:.75rem .85rem;
+    display:flex;
+    flex-direction:column;
+    gap:.4rem;
+  }
+  .session__time{
+    font-family:var(--font-mono);
+    font-size:.92rem;
+    font-variant-numeric:tabular-nums;
+    color:var(--accent-2);
+  }
+  .session__title{font-size:.92rem;font-weight:600;}
+  .session__trainer{font-size:.8rem;color:var(--text-muted);}
+  .session__row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    margin-top:.2rem;
+  }
+  .status-pill {
+    font-family:var(--font-body);
+    font-size:.78rem;
+    padding:.28rem .55rem;
+    border-radius:999px;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  .status-pill[data-status="free"]{background:var(--success-soft);color:var(--success);}
+  .status-pill[data-status="full"]{background:var(--danger-soft);color:var(--danger);}
+  .status-pill[data-status="open"]{background:var(--warning-soft);color:var(--warning);}
+  .day-col__empty{
+    font-size:.82rem;
+    color:var(--text-faint);
+    padding:.6rem .2rem;
+  }
+
+  /* ---------- Trainers ---------- */
+  .trainer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:1.2rem;
+  }
+  .trainer-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+  }
+  .avatar{
+    width:56px;height:56px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.05rem;
+    color:#0b0d10;
+    background:linear-gradient(135deg, var(--accent-2), var(--accent));
+  }
+  .trainer-card h3{font-size:1.1rem;font-family:var(--font-display);font-weight:700;}
+  .trainer-card .role {
+    font-family:var(--font-body);
+    font-size:.85rem;
+    color:var(--accent-2);
+    font-weight:500;
+  }
+  .trainer-card blockquote{
+    margin:0;
+    font-size:.9rem;
+    color:var(--text-muted);
+    border-left:2px solid var(--border-strong);
+    padding-left:.85rem;
+  }
+
+  /* ---------- Membership ---------- */
+  .membership-panel{position:relative;}
+  .membership-panel::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;height:340px;
+    background:radial-gradient(60% 100% at 50% 0%, rgba(61,107,255,.16), transparent 70%);
+    pointer-events:none;
+  }
+  .tariff-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:1.1rem;
+    position:relative;
+  }
+  .tariff-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:1.6rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+    position:relative;
+  }
+  .tariff-card--featured{
+    border-color:var(--accent);
+    background:linear-gradient(180deg, rgba(61,107,255,.09), var(--surface) 40%);
+  }
+  .tariff-card h3{font-family:var(--font-display);font-size:1.3rem;}
+  .tariff-card .price{
+    font-family:var(--font-display);
+    font-size:2rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .tariff-card .price small{
+    font-family:var(--font-body);
+    font-size:.75rem;
+    color:var(--text-muted);
+    font-weight:400;
+  }
+  .tariff-meta{
+    display:flex;
+    gap:.5rem;
+    flex-wrap:wrap;
+  }
+  .tariff-tag {
+    font-family:var(--font-body);
+    font-size:.78rem;
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    color:var(--text-muted);
+    border-radius:6px;
+    padding:.3rem .5rem;
+  }
+  .tariff-card ul{display:flex;flex-direction:column;gap:.5rem;font-size:.88rem;color:var(--text-muted);}
+  .tariff-card ul li{display:flex;gap:.5rem;}
+  .tariff-card ul li::before{content:"—";color:var(--accent-2);flex-shrink:0;}
+  .featured-badge {
+    position:absolute;
+    top:-.7rem;left:1.5rem;
+    background:var(--accent);
+    color:#fff;
+    font-family:var(--font-body);
+    font-size:.78rem;
+    padding:.3rem .6rem;
+    border-radius:999px;
+    font-weight:600;
+  }
+
+  /* ---------- Club / stats ---------- */
+  .stats-ribbon{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    overflow:hidden;
+    margin-bottom:clamp(2.5rem,5vw,3.5rem);
+  }
+  .stat{
+    background:var(--surface);
+    padding:1.6rem 1.2rem;
+    display:flex;
+    flex-direction:column;
+    gap:.3rem;
+  }
+  .stat b{
+    font-family:var(--font-display);
+    font-size:clamp(1.6rem,3vw,2.4rem);
+    color:var(--accent-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat span{font-size:.82rem;color:var(--text-muted);}
+  @media (max-width:700px){.stats-ribbon{grid-template-columns:repeat(2,1fr);}}
+
+  .club-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.5rem;
+    align-items:center;
+  }
+  @media (max-width:820px){.club-body{grid-template-columns:1fr;}}
+  .club-body p{color:var(--text-muted);font-size:1.02rem;}
+  .atmo-photos{display:grid;grid-template-columns:1.3fr 1fr;gap:.8rem;}
+  .atmo-photo {
+    border-radius:var(--radius-m);
+    border:1px solid var(--border);
+    min-height:140px;
+    display:flex;align-items:flex-end;
+    padding:.9rem;
+    font-family:var(--font-body);
+    font-size:.85rem;
+    color:rgba(255,255,255,.85);
+  }
+  .atmo-photo--a{
+    grid-row:1/3;
+    background:linear-gradient(160deg,#243350,#0d1016 75%);
+  }
+  .atmo-photo--b{background:linear-gradient(160deg,#1c2a2a,#0d1016 80%);}
+  .atmo-photo--c{background:linear-gradient(160deg,#2a2136,#0d1016 80%);}
+
+  /* ---------- Reviews ---------- */
+  .review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:1.1rem;
+  }
+  .review-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:1.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:.9rem;
+  }
+  .review-card p{font-size:.96rem;}
+  .review-who{
+    display:flex;
+    justify-content:space-between;
+    font-family:var(--font-mono);
+    font-size:.75rem;
+    color:var(--text-faint);
+    border-top:1px solid var(--border);
+    padding-top:.8rem;
+  }
+
+  /* ---------- Trial form ---------- */
+  .trial-grid{
+    display:grid;
+    grid-template-columns:1.1fr .8fr;
+    gap:2.5rem;
+    align-items:start;
+  }
+  @media (max-width:860px){.trial-grid{grid-template-columns:1fr;}}
+  .trial-form{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:clamp(1.5rem,3vw,2.2rem);
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+  }
+  .field{display:flex;flex-direction:column;gap:.4rem;}
+  .field label{font-size:.82rem;color:var(--text-muted);}
+  .field input,.field select{
+    background:var(--surface-2);
+    border:1px solid var(--border-strong);
+    border-radius:8px;
+    padding:.75rem .9rem;
+    color:var(--text);
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent);}
+  .micro{font-size:.78rem;color:var(--text-faint);text-align:center;}
+  .trial-success{
+    display:none;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.6rem;
+    padding:1rem 0;
+  }
+  .trial-success h3{font-family:var(--font-display);font-size:1.25rem;}
+  .trial-success p{color:var(--text-muted);font-size:.94rem;}
+  .check{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--success-soft);
+    color:var(--success);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+  }
+
+  .trial-aside{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-m);
+    padding:1.6rem;
+  }
+  .trial-aside h4{font-family:var(--font-display);font-size:1.05rem;margin-bottom:1rem;}
+  .steps{display:flex;flex-direction:column;gap:1rem;}
+  .step{display:flex;gap:.8rem;align-items:flex-start;}
+  .step p{margin:0;font-size:.88rem;color:var(--text-muted);}
+  .trial-aside .free-line {
+    margin-top:1.2rem;
+    padding-top:1.2rem;
+    border-top:1px solid var(--border);
+    font-family:var(--font-body);
+    font-size:.9rem;
+    color:var(--success);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{background:#08090b;border-top:1px solid var(--border);}
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr 1fr;
+    gap:2.5rem;
+    padding-block:clamp(3rem,6vw,4.5rem);
+  }
+  @media (max-width:780px){.footer-grid{grid-template-columns:1fr;}}
+  .footer-grid h4 {
+    font-family:var(--font-body);
+    font-size:.95rem;
+    color:var(--text);
+    margin-bottom:1rem;
+    font-weight:600;
+  }
+  .footer-grid p, .footer-grid a, .footer-grid .contacts-list span{font-size:.92rem;color:var(--text-muted);}
+  .footer-grid .contacts-list{display:flex;flex-direction:column;gap:.6rem;}
+  .footer-grid .contacts-list a:hover{color:var(--accent-2);}
+  .social-row{display:flex;gap:.7rem;margin-top:1rem;}
+  .social-row a {
+    border:1px solid var(--border-strong);
+    border-radius:8px;
+    padding:.5rem .8rem;
+    font-family:var(--font-body);
+    font-size:.85rem;
+  }
+  .social-row a:hover{border-color:var(--accent-2);color:var(--accent-2);}
+  .map-box{
+    border-radius:var(--radius-s);
+    border:1px solid var(--border);
+    min-height:120px;
+    margin-top:1rem;
+    position:relative;
+    overflow:hidden;
+    background:
+      linear-gradient(var(--bg-alt) 1px, transparent 1px) 0 0/22px 22px,
+      linear-gradient(90deg, var(--bg-alt) 1px, transparent 1px) 0 0/22px 22px,
+      #101319;
+  }
+  .map-box::after{
+    content:"●  ул. Атарбекова, 32";
+    position:absolute;
+    left:1rem;bottom:.9rem;
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    color:var(--accent-2);
+  }
+  .credit{
+    border-top:1px solid var(--border);
+    padding-block:1.1rem;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    color:var(--text-faint);
+    opacity:.7;
+  }
+
+  /* ==========================================================
+     v2 — scroll motion, hover detail, signature pulse hook
+     ========================================================== */
+
+  :root{
+    --ease-reveal:cubic-bezier(.16,.84,.32,1);
+    --cut:22px;
+  }
+
+  /* -- scroll reveal -- */
+  .reveal{
+    opacity:0;
+    translate:0 26px;
+    transition:opacity .7s var(--ease-reveal), translate .7s var(--ease-reveal);
+  }
+  .reveal.is-visible{opacity:1;translate:0 0;}
+
+  /* -- cards: one corner cut instead of uniform rounding, plus a screen-glint sweep on hover -- */
+  .dir-card, .trainer-card, .tariff-card, .review-card{
+    position:relative;
+    border-radius:0;
+    overflow:hidden;
+    clip-path:polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .dir-card::after, .trainer-card::after, .tariff-card::after, .review-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,.07) 50%, transparent 58%);
+    translate:-120% 0;
+    transition:translate .6s ease;
+    pointer-events:none;
+  }
+  .dir-card:hover::after, .trainer-card:hover::after, .tariff-card:hover::after, .review-card:hover::after{
+    translate:120% 0;
+  }
+  .trainer-card:hover, .tariff-card:hover, .review-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-3px);
+  }
+
+  .featured-badge{
+    position:static;
+    align-self:flex-start;
+    margin-bottom:-.4rem;
+  }
+
+  /* -- schedule sessions read as interactive, not decorative -- */
+  .session{transition:background .15s ease, border-color .15s ease;}
+  .session:hover{background:var(--surface);border-color:var(--border-strong);}
+
+  /* -- nav underline grows from center -- */
+  .nav-links a{position:relative;padding-bottom:.2rem;}
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:50%;right:50%;bottom:0;
+    height:1px;
+    background:var(--accent-2);
+    transition:left .2s ease, right .2s ease;
+  }
+  .nav-links a:hover::after{left:0;right:0;}
+
+  /* -- filter chips lift slightly -- */
+  .filter-btn:not([data-active="true"]):hover{translate:0 -1px;}
+
+  /* -- buttons: lift + accent glow (uses `translate`, independent of the existing press `transform`) -- */
+  .btn{translate:0 0;transition:translate .15s ease, box-shadow .15s ease, transform .15s ease, background .15s ease, border-color .15s ease;}
+  .btn-primary:hover{translate:0 -2px;box-shadow:0 10px 26px -8px rgba(61,107,255,.55);}
+  .btn-ghost:hover{translate:0 -2px;}
+
+  /* -- wordmark dot: a quiet, ambient echo of the pulse hook -- */
+  .logo__mark span{display:inline-block;animation:logoPulse 1.8s ease-in-out infinite;}
+  @keyframes logoPulse{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:.55;transform:scale(1.3);}
+  }
+
+  /* -- signature hook: live pulse monitor, reacts to scroll speed -- */
+  .pulse-hud{
+    position:fixed;
+    left:1.1rem;
+    bottom:1.1rem;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    background:rgba(21,24,29,.82);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--border-strong);
+    padding:.55rem .8rem .55rem .6rem;
+    clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    pointer-events:none;
+    /* пока оффер-экран под значком, значок скрыт: он не закрывает заголовок и кнопки */
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .3s ease, visibility 0s linear .3s;
+  }
+  .pulse-hud.is-on{opacity:1;visibility:visible;transition:opacity .3s ease;}
+  .pulse-hud canvas{display:block;width:104px;height:34px;}
+  .pulse-hud__num{font-family:var(--font-mono);line-height:1;color:var(--text);}
+  .pulse-hud__num b{
+    display:block;
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--accent-2);
+    font-variant-numeric:tabular-nums;
+    transition:transform .15s ease;
+  }
+  .pulse-hud__num b.beat{transform:scale(1.22);}
+  .pulse-hud__num span {
+    display:block;
+    font-size:.7rem;
+    color:var(--text-faint);
+    margin-top:.1rem;
+  }
+  @media (max-width:640px){
+    .pulse-hud{left:.6rem;bottom:.6rem;padding:.45rem .65rem .45rem .5rem;gap:.5rem;}
+    .pulse-hud canvas{width:78px;height:28px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{transition:none;opacity:1;translate:0 0;}
+    .dir-card::after, .trainer-card::after, .tariff-card::after, .review-card::after{transition:none;}
+    .trainer-card:hover, .tariff-card:hover, .review-card:hover{transform:none;}
+    .logo__mark span{animation:none;}
+    .pulse-hud__num b{transition:none;}
+    .pulse-hud, .pulse-hud.is-on{transition:none;}
+    .btn-primary:hover, .btn-ghost:hover{translate:0 0;}
+  }
+</style>
+<style>
+/* Шрифты лежат на xxvii.ru в /xxvii-rockefeller/media/fonts/demos (лицензия SIL OFL 1.1, файлы OFL.txt рядом со шрифтами) */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:600;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/golos-text/golos-text-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/jetbrains-mono/jetbrains-mono-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:500;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:900;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:900;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:900;font-display:swap;src:url(/xxvii-rockefeller/media/fonts/demos/unbounded/unbounded-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+</head>
+<body>
+
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo__mark">Pulse<span>·</span>Fit</span>
+      <span class="logo__sub">Фитнес-клуб</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#schedule">Расписание</a>
+      <a href="#trainers">Тренеры</a>
+      <a href="#membership">Абонементы</a>
+      <a href="#club">Клуб</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню">☰</button>
+      <a href="#membership" class="btn btn-primary">Купить абонемент</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Оффер-экран -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Тренировки, которые не переносятся на <em>«когда-нибудь»</em></h1>
+        <p>Расписание, запись и абонемент — всё в одном месте, без звонков администратору. Выбрали время, оплатили, пришли — а мы сами напомним, когда пора продлевать.</p>
+        <div class="hero-cta">
+          <a href="#membership" class="btn btn-primary">Купить абонемент онлайн</a>
+          <a href="#schedule" class="btn btn-ghost">Смотреть расписание</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="pulse-line" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="pulse-path" d="M0,100 L160,100 L190,45 L220,155 L250,20 L280,100 L440,100 L470,60 L500,140 L530,100 L700,100 L730,50 L760,150 L790,100 L1200,100"/>
+        </svg>
+        <div class="hero-chips">
+          <div class="chip"><b data-count="1200" data-suffix="+">1&nbsp;200+</b><span>участников клуба</span></div>
+          <div class="chip"><b data-count="12" data-suffix="">12</b><span>направлений</span></div>
+          <div class="chip"><b data-count="6" data-suffix=" лет">6 лет</b><span>на рынке города</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Направления и залы -->
+  <section class="panel" id="directions">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Найдите свой формат тренировок</h2>
+      </div>
+      <div class="cards-grid">
+        <article class="dir-card">
+          <h3>Тренажёрный зал</h3>
+          <p>Свободное посещение с 07:00 до 23:00, современное оборудование для силовых и кардио тренировок. Индивидуальная программа от тренера по запросу.</p>
+        </article>
+        <article class="dir-card">
+          <h3>Групповые программы</h3>
+          <p>Функциональный тренинг, кроссфит, степ-аэробика — расписание меняется по дням, всегда можно найти удобное время.</p>
+        </article>
+        <article class="dir-card">
+          <h3>Йога и стретчинг</h3>
+          <p>Спокойный формат для восстановления и гибкости — подходит после силовых тренировок и при сидячей работе.</p>
+        </article>
+        <article class="dir-card">
+          <h3>Бокс и кикбоксинг</h3>
+          <p>Техника, работа на снарядах, спарринги под контролем тренера — для новичков и тех, кто хочет разнообразить кардио.</p>
+        </article>
+        <article class="dir-card">
+          <h3>Доп. услуги</h3>
+          <p>Персональные тренировки, СПА-зона и массаж — для тех, кому нужен индивидуальный подход или восстановление после нагрузки.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Расписание -->
+  <section class="panel panel--alt" id="schedule">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Актуальное расписание — записывайтесь прямо здесь</h2>
+        <p>Места обновляются в реальном времени. Если группа заполнена — выберите ближайший свободный слот.</p>
+      </div>
+
+      <ul class="legend">
+        <li><span class="dot dot--free"></span>свободно</li>
+        <li><span class="dot dot--full"></span>мест нет</li>
+        <li><span class="dot dot--open"></span>идёт запись</li>
+      </ul>
+
+      <div class="gym-banner">
+        <p><strong>Тренажёрный зал</strong> — свободное посещение без записи, ежедневно 07:00–23:00.</p>
+        <span class="badge">Зал всегда открыт</span>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn" data-filter="all" data-active="true">Все занятия</button>
+        <button class="filter-btn" data-filter="group">Групповые</button>
+        <button class="filter-btn" data-filter="yoga">Йога и стретчинг</button>
+        <button class="filter-btn" data-filter="box">Бокс</button>
+      </div>
+
+      <div class="schedule-scroll">
+        <div class="schedule-grid" id="scheduleGrid">
+
+          <div class="day-col">
+            <div class="day-col__head">Понедельник</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="group">
+                <div class="session__time">08:00</div>
+                <div class="session__title">Функциональный тренинг</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Функциональный тренинг" data-day="Понедельник" data-time="08:00" data-trainer="Игорь Петров">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="yoga">
+                <div class="session__time">10:00</div>
+                <div class="session__title">Йога-флоу</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Йога-флоу" data-day="Понедельник" data-time="10:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">18:00</div>
+                <div class="session__title">Кроссфит</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="full">Мест нет</span>
+                  <button class="btn-mini" disabled>Мест нет</button></div>
+              </div>
+              <div class="session" data-direction="box">
+                <div class="session__time">19:30</div>
+                <div class="session__title">Бокс: техника</div>
+                <div class="session__trainer">Дмитрий Волков</div>
+                <div class="session__row"><span class="status-pill" data-status="open">Идёт запись</span>
+                  <button class="btn-mini" data-title="Бокс: техника" data-day="Понедельник" data-time="19:30" data-trainer="Дмитрий Волков">Записаться</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+          <div class="day-col">
+            <div class="day-col__head">Вторник</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="yoga">
+                <div class="session__time">08:00</div>
+                <div class="session__title">Стретчинг</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Стретчинг" data-day="Вторник" data-time="08:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">12:00</div>
+                <div class="session__title">Степ-аэробика</div>
+                <div class="session__trainer">Марина Лебедева</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Степ-аэробика" data-day="Вторник" data-time="12:00" data-trainer="Марина Лебедева">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="box">
+                <div class="session__time">18:30</div>
+                <div class="session__title">Бокс: спарринг</div>
+                <div class="session__trainer">Дмитрий Волков</div>
+                <div class="session__row"><span class="status-pill" data-status="full">Мест нет</span>
+                  <button class="btn-mini" disabled>Мест нет</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">20:00</div>
+                <div class="session__title">Функциональный тренинг</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="open">Идёт запись</span>
+                  <button class="btn-mini" data-title="Функциональный тренинг" data-day="Вторник" data-time="20:00" data-trainer="Игорь Петров">Записаться</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+          <div class="day-col">
+            <div class="day-col__head">Среда</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="yoga">
+                <div class="session__time">09:00</div>
+                <div class="session__title">Йога для начинающих</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Йога для начинающих" data-day="Среда" data-time="09:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">18:00</div>
+                <div class="session__title">Кроссфит</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Кроссфит" data-day="Среда" data-time="18:00" data-trainer="Игорь Петров">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="box">
+                <div class="session__time">19:30</div>
+                <div class="session__title">Бокс: работа в парах</div>
+                <div class="session__trainer">Дмитрий Волков</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Бокс: работа в парах" data-day="Среда" data-time="19:30" data-trainer="Дмитрий Волков">Записаться</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+          <div class="day-col">
+            <div class="day-col__head">Четверг</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="group">
+                <div class="session__time">08:00</div>
+                <div class="session__title">Функциональный тренинг</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="full">Мест нет</span>
+                  <button class="btn-mini" disabled>Мест нет</button></div>
+              </div>
+              <div class="session" data-direction="yoga">
+                <div class="session__time">10:00</div>
+                <div class="session__title">Стретчинг</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Стретчинг" data-day="Четверг" data-time="10:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">18:00</div>
+                <div class="session__title">Степ-аэробика</div>
+                <div class="session__trainer">Марина Лебедева</div>
+                <div class="session__row"><span class="status-pill" data-status="open">Идёт запись</span>
+                  <button class="btn-mini" data-title="Степ-аэробика" data-day="Четверг" data-time="18:00" data-trainer="Марина Лебедева">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="box">
+                <div class="session__time">19:30</div>
+                <div class="session__title">Бокс: техника</div>
+                <div class="session__trainer">Дмитрий Волков</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Бокс: техника" data-day="Четверг" data-time="19:30" data-trainer="Дмитрий Волков">Записаться</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+          <div class="day-col">
+            <div class="day-col__head">Пятница</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="yoga">
+                <div class="session__time">08:00</div>
+                <div class="session__title">Йога-флоу</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Йога-флоу" data-day="Пятница" data-time="08:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">18:00</div>
+                <div class="session__title">Кроссфит</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Кроссфит" data-day="Пятница" data-time="18:00" data-trainer="Игорь Петров">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="box">
+                <div class="session__time">19:00</div>
+                <div class="session__title">Бокс: спарринг</div>
+                <div class="session__trainer">Дмитрий Волков</div>
+                <div class="session__row"><span class="status-pill" data-status="full">Мест нет</span>
+                  <button class="btn-mini" disabled>Мест нет</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+          <div class="day-col">
+            <div class="day-col__head">Суббота</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="group">
+                <div class="session__time">10:00</div>
+                <div class="session__title">Функциональный тренинг (мини-группа)</div>
+                <div class="session__trainer">Марина Лебедева</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Функциональный тренинг" data-day="Суббота" data-time="10:00" data-trainer="Марина Лебедева">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="yoga">
+                <div class="session__time">12:00</div>
+                <div class="session__title">Йога для начинающих</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="open">Идёт запись</span>
+                  <button class="btn-mini" data-title="Йога для начинающих" data-day="Суббота" data-time="12:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+          <div class="day-col">
+            <div class="day-col__head">Воскресенье</div>
+            <div class="day-col__list">
+              <div class="session" data-direction="yoga">
+                <div class="session__time">11:00</div>
+                <div class="session__title">Растяжка и восстановление</div>
+                <div class="session__trainer">Алина Соколова</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Растяжка и восстановление" data-day="Воскресенье" data-time="11:00" data-trainer="Алина Соколова">Записаться</button></div>
+              </div>
+              <div class="session" data-direction="group">
+                <div class="session__time">13:00</div>
+                <div class="session__title">Кроссфит: лёгкий формат</div>
+                <div class="session__trainer">Игорь Петров</div>
+                <div class="session__row"><span class="status-pill" data-status="free">Свободно</span>
+                  <button class="btn-mini" data-title="Кроссфит: лёгкий формат" data-day="Воскресенье" data-time="13:00" data-trainer="Игорь Петров">Записаться</button></div>
+              </div>
+              <p class="day-col__empty" hidden>Нет занятий по этому направлению</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Тренеры -->
+  <section class="panel" id="trainers">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Тренеры, которые ведут вас к результату, а не просто считают подходы</h2>
+      </div>
+      <div class="trainer-grid">
+        <article class="trainer-card">
+          <div class="avatar">ИП</div>
+          <div>
+            <h3>Игорь Петров</h3>
+            <p class="role">Функциональный тренинг, кроссфит</p>
+          </div>
+          <blockquote>«Считаю не подходы, а то, как вы себя чувствуете через месяц. Программу подбираю под то, что реально работает при вашем графике, а не по шаблону».</blockquote>
+        </article>
+        <article class="trainer-card">
+          <div class="avatar">АС</div>
+          <div>
+            <h3>Алина Соколова</h3>
+            <p class="role">Йога, стретчинг</p>
+          </div>
+          <blockquote>«Тело не обманешь скоростью — обманешь только результатом. Учу заниматься так, чтобы легче становилось после тренировки, а не только после отдыха от неё».</blockquote>
+        </article>
+        <article class="trainer-card">
+          <div class="avatar">ДВ</div>
+          <div>
+            <h3>Дмитрий Волков</h3>
+            <p class="role">Бокс, кикбоксинг</p>
+          </div>
+          <blockquote>«Бокс — это не только удар, а концентрация и контроль. Половина группы приходит убрать стресс — и это тоже результат, который я считаю».</blockquote>
+        </article>
+        <article class="trainer-card">
+          <div class="avatar">МЛ</div>
+          <div>
+            <h3>Марина Лебедева</h3>
+            <p class="role">Групповые программы, степ-аэробика</p>
+          </div>
+          <blockquote>«Люблю, когда на тренировке весело, но не в ущерб технике. Если боитесь групповых занятий — начните с моей группы, там нет отстающих».</blockquote>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Абонементы -->
+  <section class="panel panel--alt membership-panel" id="membership">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Абонемент под ваш ритм — без переплаты за то, чем не пользуетесь</h2>
+        <p>Оплата онлайн — абонемент активируется сразу после оплаты, приходить в клуб для покупки не нужно.</p>
+      </div>
+
+      <div class="tariff-grid">
+        <article class="tariff-card">
+          <h3>Разовое посещение</h3>
+          <p class="price">700&nbsp;₽</p>
+          <div class="tariff-meta">
+            <span class="tariff-tag">1 занятие</span>
+            <span class="tariff-tag">В день покупки</span>
+          </div>
+          <ul>
+            <li>Любое направление на выбор</li>
+            <li>Доступ к раздевалке и душевым</li>
+          </ul>
+          <button class="btn btn-primary btn-block buy-btn" data-plan="Разовое посещение" data-price="700 ₽">Купить онлайн</button>
+        </article>
+
+        <article class="tariff-card">
+          <h3>Месяц</h3>
+          <p class="price">3&nbsp;900&nbsp;₽</p>
+          <div class="tariff-meta">
+            <span class="tariff-tag">30 дней</span>
+            <span class="tariff-tag">Заморозка 7 дней</span>
+          </div>
+          <ul>
+            <li>Безлимит групповых занятий</li>
+            <li>Свободное посещение тренажёрного зала</li>
+          </ul>
+          <button class="btn btn-primary btn-block buy-btn" data-plan="Месяц" data-price="3 900 ₽">Купить онлайн</button>
+        </article>
+
+        <article class="tariff-card tariff-card--featured">
+          <span class="featured-badge">Популярный выбор</span>
+          <h3>Квартал</h3>
+          <p class="price">9&nbsp;900&nbsp;₽ <small>вместо 11&nbsp;700&nbsp;₽</small></p>
+          <div class="tariff-meta">
+            <span class="tariff-tag">90 дней</span>
+            <span class="tariff-tag">Заморозка 14 дней</span>
+          </div>
+          <ul>
+            <li>Всё из тарифа «Месяц»</li>
+            <li>Приоритетная запись в расписании</li>
+          </ul>
+          <button class="btn btn-primary btn-block buy-btn" data-plan="Квартал" data-price="9 900 ₽">Купить онлайн</button>
+        </article>
+
+        <article class="tariff-card">
+          <h3>Безлимит</h3>
+          <p class="price">34&nbsp;900&nbsp;₽</p>
+          <div class="tariff-meta">
+            <span class="tariff-tag">365 дней</span>
+            <span class="tariff-tag">Заморозка 30 дней</span>
+          </div>
+          <ul>
+            <li>Все направления без ограничений</li>
+            <li>2 персональные тренировки в подарок</li>
+          </ul>
+          <button class="btn btn-primary btn-block buy-btn" data-plan="Безлимит" data-price="34 900 ₽">Купить онлайн</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Клуб в цифрах / атмосфера -->
+  <section class="panel" id="club">
+    <div class="wrap">
+      <div class="stats-ribbon">
+        <div class="stat"><b data-count="1200" data-suffix="+">1&nbsp;200+</b><span>участников клуба</span></div>
+        <div class="stat"><b data-count="6" data-suffix="">6</b><span>лет на рынке города</span></div>
+        <div class="stat"><b data-count="12" data-suffix="">12</b><span>направлений тренировок</span></div>
+        <div class="stat"><b data-count="850" data-suffix="&nbsp;м²">850&nbsp;м²</b><span>площадь клуба</span></div>
+      </div>
+
+      <div class="club-body">
+        <div>
+          <h2 style="margin-top:.6rem;">Не только тренажёры и расписание</h2>
+          <p style="margin-top:1rem;">Pulse Fit — это живое сообщество: утренние группы бегут по понедельникам, вечером зал заполнен до отказа, а в раздевалке всегда есть с кем обсудить план на неделю. Мы убрали из этого только очереди к администратору за расписанием.</p>
+        </div>
+        <div class="atmo-photos">
+          <div class="atmo-photo atmo-photo--a">Зал с панорамными окнами</div>
+          <div class="atmo-photo atmo-photo--b">Групповая тренировка</div>
+          <div class="atmo-photo atmo-photo--c">Зона бокса</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section class="panel panel--alt" id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Что говорят те, кто уже тренируется</h2>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <p>«Похудела на 8 кг за 4 месяца — записывалась на групповые прямо с телефона, ни разу не звонила администратору».</p>
+          <div class="review-who"><span>Анна</span><span>34 года</span></div>
+        </article>
+        <article class="review-card">
+          <p>«Раньше всё решала лень и звонок администратору. Увидел свободные места в расписании онлайн — и наконец начал ходить регулярно».</p>
+          <div class="review-who"><span>Сергей</span><span>29 лет</span></div>
+        </article>
+        <article class="review-card">
+          <p>«За полгода йоги ушли боли в спине от сидячей работы. Абонемент продлеваю прямо на сайте — занимает меньше минуты».</p>
+          <div class="review-who"><span>Марина</span><span>41 год</span></div>
+        </article>
+        <article class="review-card">
+          <p>«Набрал 4 кг мышечной массы за 5 месяцев с тренером по кроссфиту. Расписание группы всегда актуально — вижу свободные слоты сразу».</p>
+          <div class="review-who"><span>Игорь</span><span>25 лет</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма записи -->
+  <section class="panel" id="trial">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Не уверены? Приходите на пробную тренировку</h2>
+        <p>Одна тренировка — чтобы понять, подходит ли вам формат, тренер и расписание, прежде чем покупать абонемент.</p>
+      </div>
+
+      <div class="trial-grid">
+        <form class="trial-form" id="trialForm">
+          <div class="field">
+            <label for="trialName">Имя</label>
+            <input type="text" id="trialName" name="name" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="field">
+            <label for="trialPhone">Телефон</label>
+            <input type="tel" id="trialPhone" name="phone" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field">
+            <label for="trialDirection">Направление</label>
+            <select id="trialDirection" name="direction">
+              <option>Не уверен(а), посоветуйте</option>
+              <option>Тренажёрный зал</option>
+              <option>Групповые программы</option>
+              <option>Йога и стретчинг</option>
+              <option>Бокс и кикбоксинг</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Записаться на пробную тренировку</button>
+          <p class="micro">Подтвердим время в течение часа</p>
+
+          <div class="trial-success" id="trialSuccess">
+            <div class="check">✓</div>
+            <h3>Заявка отправлена</h3>
+            <p>Мы свяжемся с вами в течение часа, чтобы подтвердить время пробной тренировки. Первое занятие — бесплатно.</p>
+          </div>
+        </form>
+
+        <aside class="trial-aside">
+          <h4>Как это работает</h4>
+          <div class="steps">
+            <div class="step"><p>Оставляете заявку с именем и телефоном</p></div>
+            <div class="step"><p>Администратор звонит и подбирает удобное время</p></div>
+            <div class="step"><p>Приходите на тренировку — форма и вода найдутся на месте</p></div>
+          </div>
+          <p class="free-line">Первое занятие — бесплатно, без обязательств</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Футер -->
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>Адрес и режим работы</h4>
+      <p>Краснодар, ул. Атарбекова, 32</p>
+      <p style="margin-top:.5rem;">Пн–Пт 07:00–23:00<br>Сб–Вс 09:00–21:00</p>
+      <div class="map-box" role="img" aria-label="Карта проезда до клуба"></div>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <div class="contacts-list">
+        <span>+7 (000) 000-00-01</span>
+        <span>hello@example.ru</span>
+      </div>
+      <div class="social-row">
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+      </div>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <div class="contacts-list">
+        <a href="#directions">Направления</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#trainers">Тренеры</a>
+        <a href="#membership">Абонементы</a>
+      </div>
+    </div>
+  </div>
+  <p class="credit">Сайт разработан xxvii</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;background:#1b1f26;border:1px solid rgba(255,255,255,.18);color:#f2f4f5;padding:.85rem 1.3rem;border-radius:10px;font-size:.9rem;max-width:min(90vw,420px);text-align:center;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.4);"></div>
+
+<div class="pulse-hud" id="pulseHud" aria-hidden="true">
+  <canvas id="pulseCanvas" width="208" height="68"></canvas>
+  <div class="pulse-hud__num"><b id="pulseBpm">64</b><span>уд/мин</span></div>
+</div>
+
+<script>
+  (function(){
+    var toastEl = document.getElementById('toast');
+    var toastTimer;
+    function toast(msg){
+      toastEl.textContent = msg;
+      toastEl.style.opacity = '1';
+      toastEl.style.transform = 'translateX(-50%) translateY(0)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){
+        toastEl.style.opacity = '0';
+        toastEl.style.transform = 'translateX(-50%) translateY(20px)';
+      }, 3200);
+    }
+
+    // mobile nav
+    var header = document.getElementById('site-header');
+    var navToggle = document.getElementById('navToggle');
+    navToggle.addEventListener('click', function(){
+      header.classList.toggle('nav-open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      a.addEventListener('click', function(){ header.classList.remove('nav-open'); });
+    });
+
+    // schedule filter
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var sessions = document.querySelectorAll('.session');
+    var dayCols = document.querySelectorAll('.day-col');
+    filterBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        filterBtns.forEach(function(b){ b.dataset.active = 'false'; });
+        btn.dataset.active = 'true';
+        var f = btn.dataset.filter;
+        sessions.forEach(function(s){
+          var match = (f === 'all' || s.dataset.direction === f);
+          s.style.display = match ? '' : 'none';
+        });
+        dayCols.forEach(function(col){
+          var visible = col.querySelectorAll('.session:not([style*="display: none"])').length;
+          var empty = col.querySelector('.day-col__empty');
+          if(empty) empty.hidden = visible > 0;
+        });
+      });
+    });
+
+    // booking buttons
+    document.querySelectorAll('.btn-mini[data-title]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var d = btn.dataset;
+        toast('Вы записаны: «' + d.title + '», ' + d.day + ' в ' + d.time + '. Тренер — ' + d.trainer + '.');
+      });
+    });
+
+    // purchase buttons
+    document.querySelectorAll('.buy-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var d = btn.dataset;
+        toast('Абонемент «' + d.plan + '» (' + d.price + ') оформлен. Доступ откроется сразу после оплаты.');
+      });
+    });
+
+    // trial form
+    var trialForm = document.getElementById('trialForm');
+    trialForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fields = trialForm.querySelectorAll('.field, button[type="submit"], .micro');
+      fields.forEach(function(f){ f.style.display = 'none'; });
+      document.getElementById('trialSuccess').style.display = 'flex';
+    });
+
+    // ==========================================================
+    // v2 — scroll reveal, count-up numbers, live pulse-monitor hook
+    // ==========================================================
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function animateCount(el){
+      var target = parseFloat(el.dataset.count);
+      if(isNaN(target)) return;
+      var suffix = el.dataset.suffix || '';
+      if(reduceMotion){
+        el.textContent = target.toLocaleString('ru-RU') + suffix;
+        return;
+      }
+      var duration = 1100, start = null;
+      function frame(ts){
+        if(start === null) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('ru-RU') + suffix;
+        if(p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // scroll reveal: tag grid children with a stagger delay, then observe everything
+    (function(){
+      var groups = document.querySelectorAll('.cards-grid, .trainer-grid, .tariff-grid, .review-grid, .stats-ribbon, .steps, .atmo-photos, .trial-grid, .club-body');
+      groups.forEach(function(grid){
+        Array.prototype.forEach.call(grid.children, function(child, i){
+          child.classList.add('reveal');
+          child.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+        });
+      });
+
+      var items = document.querySelectorAll('.reveal');
+      if(reduceMotion){
+        items.forEach(function(el){
+          el.classList.add('is-visible');
+          el.querySelectorAll('[data-count]').forEach(animateCount);
+        });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+          entry.target.querySelectorAll('[data-count]').forEach(animateCount);
+        });
+      }, {threshold:.16, rootMargin:'0px 0px -6% 0px'});
+      items.forEach(function(el){ io.observe(el); });
+    })();
+
+    // pulse HUD shows only once the first screen has scrolled above it,
+    // so the badge never covers the hero headline or its buttons
+    (function(){
+      var hud = document.getElementById('pulseHud');
+      var hero = document.querySelector('.hero');
+      if(!hud || !hero) return;
+      function sync(){
+        var clear = hero.getBoundingClientRect().bottom <= hud.getBoundingClientRect().top;
+        hud.classList.toggle('is-on', clear);
+      }
+      window.addEventListener('scroll', sync, {passive:true});
+      window.addEventListener('resize', sync);
+      window.addEventListener('load', sync);
+      sync();
+    })();
+
+    // signature hook: live pulse-monitor HUD — an ECG trace whose rhythm
+    // tracks how fast the visitor is scrolling, decaying back to a resting
+    // rate at rest. Not a static heartbeat graphic — a live instrument.
+    (function(){
+      var canvas = document.getElementById('pulseCanvas');
+      var bpmEl = document.getElementById('pulseBpm');
+      if(!canvas || !bpmEl) return;
+      var ctx = canvas.getContext('2d');
+      var W = canvas.width, H = canvas.height;
+      var restBpm = 64, maxBpm = 172;
+      var bpm = restBpm, targetBpm = restBpm;
+
+      if(reduceMotion){
+        ctx.strokeStyle = 'rgba(125,157,255,.85)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, H / 2);
+        ctx.lineTo(W, H / 2);
+        ctx.stroke();
+        bpmEl.textContent = restBpm;
+        return;
+      }
+
+      var lastY = window.scrollY, lastT = performance.now(), idleTimer;
+      window.addEventListener('scroll', function(){
+        var now = performance.now();
+        var dy = Math.abs(window.scrollY - lastY);
+        var dt = Math.max(now - lastT, 16);
+        var speed = dy / dt * 1000;
+        targetBpm = Math.min(maxBpm, restBpm + speed * 0.1);
+        lastY = window.scrollY;
+        lastT = now;
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(function(){ targetBpm = restBpm; }, 900);
+      }, {passive:true});
+
+      var sweep = 90; // px/s horizontal sweep of the trace
+      var dist = 0;
+      var lastBeatIndex = -1;
+      var lastFrameT = performance.now();
+
+      function beatY(pos, period){
+        var p = (pos % period) / period;
+        if(p < 0.56) return 0;
+        if(p < 0.60) return -0.3 * (p - 0.56) / 0.04;
+        if(p < 0.64) return -0.3 + 1.3 * (p - 0.60) / 0.04;
+        if(p < 0.68) return 1.0 - 1.4 * (p - 0.64) / 0.04;
+        if(p < 0.74) return -0.4 + 0.4 * (p - 0.68) / 0.06;
+        return 0;
+      }
+
+      function tick(now){
+        var dt = Math.min(now - lastFrameT, 64);
+        lastFrameT = now;
+        bpm += (targetBpm - bpm) * 0.05;
+        var period = sweep * 60 / bpm;
+        dist += sweep * dt / 1000;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(125,157,255,.9)';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        var mid = H / 2, amp = H * 0.42;
+        for(var x = 0; x <= W; x += 2){
+          var y = mid - beatY(x + dist, period) * amp;
+          if(x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        var beatIndex = Math.floor(dist / period);
+        if(beatIndex !== lastBeatIndex){
+          lastBeatIndex = beatIndex;
+          bpmEl.textContent = Math.round(bpm);
+          bpmEl.classList.add('beat');
+          setTimeout(function(){ bpmEl.classList.remove('beat'); }, 180);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+</script>
+</body>
+</html>

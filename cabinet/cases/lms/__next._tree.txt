@@ -1,0 +1,5 @@
+:HL["/xxvii-rockefeller/cabinet/_next/static/css/226f4571965e8b3e.css","style"]
+:HL["/xxvii-rockefeller/cabinet/_next/static/css/087c3037891176fa.css","style"]
+:HL["/xxvii-rockefeller/cabinet/_next/static/css/7e02a53cb54cf17b.css","style"]
+:HL["/xxvii-rockefeller/media/finish.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"cases","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"lms","siblings":["gudova","scripta","telegram"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"VHmmo0b3vvOLlviIlnJ4I"}
