@@ -1,6 +1,6 @@
 :HL["/xxvii-rockefeller/cabinet/_next/static/css/226f4571965e8b3e.css","style"]
 :HL["/xxvii-rockefeller/cabinet/_next/static/css/087c3037891176fa.css","style"]
-:HL["/xxvii-rockefeller/cabinet/_next/static/css/7e02a53cb54cf17b.css","style"]
+:HL["/xxvii-rockefeller/cabinet/_next/static/css/42088914ed60f04b.css","style"]
 :HL["/xxvii-rockefeller/cabinet/_next/static/css/3997ef38517db306.css","style"]
 :HL["/xxvii-rockefeller/media/finish.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"brief","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"VHmmo0b3vvOLlviIlnJ4I"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"brief","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"l77BntNxfVLegAzsG7OP0"}

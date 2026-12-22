@@ -123,3 +123,8 @@ body[data-edition] .oil #faq summary:after{color:var(--fg);text-shadow:0 1px 5px
 .oil.cabinet .art::after{content:"";position:absolute;left:86.6%;bottom:46.5%;height:34%;aspect-ratio:2/3;transform:translateX(-50%);background:url(/xxvii-rockefeller/media/oil/rock-seat.png) center bottom/contain no-repeat;filter:saturate(.69) brightness(.77) drop-shadow(-4px 3px 4px #0e0806df);pointer-events:none}
 @media(max-aspect-ratio:7/5){.oil.cabinet .art::after{left:32%;bottom:70%;height:24%;transform:translateX(-50%) scaleX(-1)}}
 @media(max-aspect-ratio:3/4){.oil.cabinet .art::after{left:calc(50% - 34vw);bottom:72%;transform:translateX(-50%) scaleX(-1);height:min(23%,46vw)}}
+body[data-edition] .oil.cabinet #about{display:grid;grid-template-columns:48% 1fr;align-items:center;padding:0 6vw 0 0;gap:4vw}
+.oil.cabinet #about .tea{width:100%;height:auto;display:block;mask-image:linear-gradient(to right,#000 76%,transparent)}
+.oil.cabinet #about .bio h2{font-size:clamp(54px,6.3vw,120px);line-height:1;margin:0 0 .45em;text-wrap:balance}
+.oil.cabinet #about .bio p{max-width:39ch;text-wrap:pretty}
+@media(max-width:760px){body[data-edition] .oil.cabinet #about{display:block;padding:0}.oil.cabinet #about .tea{mask-image:linear-gradient(#000 93%,transparent)}.oil.cabinet #about .bio{padding:7vw 6vw 13vw}.oil.cabinet #about .bio h2{font-size:12vw}}
