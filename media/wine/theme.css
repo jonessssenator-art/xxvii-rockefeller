@@ -1,0 +1,29 @@
+body[data-edition=cabinet]{
+ --base:#210d12;--paper:#391619;--veil:#270d1444;--fg:#f2e6d0;--sub:#ddc8b3;
+ --edgeOil:#c5a16b6b;--wineOil:#682a32;--highlight:#e5bf88;
+ --canvas:url(velvet.png);--wood:#311410;--brass:#c5a16b;
+ color-scheme:dark;accent-color:var(--wineOil)
+}
+body[data-edition] .oil header{background:var(--base);z-index:0}
+.oil.cabinet header .art img{z-index:-1}
+.oil.cabinet header .art::before{content:'';position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 20% 39% at 51% 24%,transparent 50%,#6e1229a6 92%,transparent 155%),linear-gradient(90deg,transparent 12%,#64162799 31%,#48102044 54%,#65232396 83%,#451b1160);
+ mix-blend-mode:color}
+.oil.cabinet header:after{background:linear-gradient(transparent 46%,#17080970 75%,#1d090ec9)}
+.oil.cabinet header .intro h1 span{background:url(linen.png) center 60%/98% auto no-repeat;color:transparent;filter:saturate(.55)}
+body[data-edition] .oil .contents{background:linear-gradient(100deg,#220d09b3,#401813b0,#210b08d1),var(--canvas) center/cover;border-color:var(--edgeOil)}
+body[data-edition] .oil #work{background-image:linear-gradient(100deg,#260a1277,#48132122),var(--canvas)!important}
+body[data-edition] .oil :is(#services,#niches,#journal){background-image:linear-gradient(105deg,#451d13aa,#260f0bb3),var(--canvas)!important}
+body[data-edition] .oil :is(#path,#process,#faq){background-image:linear-gradient(110deg,#30101755,#53182b33),var(--canvas)!important}
+body[data-edition] .oil #about{background-image:linear-gradient(100deg,#1d0a1033,#41121c30),var(--canvas)!important}
+body[data-edition] .oil #rockefeller:before{background:linear-gradient(90deg,#380d17eb,#49101da6 30%,transparent 63%)}
+body[data-edition] .oil .painting{background-color:var(--base);isolation:isolate}
+body[data-edition] .oil .painting img{mix-blend-mode:luminosity;opacity:.82}
+body[data-edition] .oil .cta,body[data-edition] .oil #rockefeller .action{background:#461820d9;border:1px solid var(--brass);color:var(--fg)}
+body[data-edition] .oil :is(.filters button[aria-pressed=true],.action,.cta:hover),body[data-edition] .oil #rockefeller .action:hover{background:var(--fg);color:var(--base)}
+body[data-edition] .oil :is(.filters button,.action):hover{background:var(--highlight);color:var(--base)}
+body[data-edition] .oil .letter :is(select,input,textarea),body[data-edition] :is(.pc-card,.pc-result),body[data-edition] .golos :is([class*="format"],[class*="form"]){background-image:linear-gradient(120deg,#2c100f99,#190a0cb5),var(--canvas)}
+body[data-edition] :focus-visible{outline:2px solid var(--highlight);outline-offset:4px}
+::selection{background:#682a32;color:#fff4df}
+@media(max-width:760px){body[data-edition] .oil #rockefeller:before{background:linear-gradient(transparent 27%,#320e16c9 59%,#250b12f5)}}
+@media(forced-colors:active){.oil.cabinet header .intro h1 span{color:CanvasText}}
