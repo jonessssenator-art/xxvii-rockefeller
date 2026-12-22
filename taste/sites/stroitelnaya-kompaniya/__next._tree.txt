@@ -3,4 +3,4 @@
 :HL["/xxvii-rockefeller/taste/_next/static/css/acad4925152a07ff.css","style"]
 :HL["/xxvii-rockefeller/taste/_next/static/css/d84e2bc030ea0912.css","style"]
 :HL["/xxvii-rockefeller/media/finish.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"sites","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"stroitelnaya-kompaniya","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"CBG5PmXZfYbuA8owV8pBm"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"sites","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"stroitelnaya-kompaniya","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"Bvxtq2ukcHMnvgrYFW9pv"}
