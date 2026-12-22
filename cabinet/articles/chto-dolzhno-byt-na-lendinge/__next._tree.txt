@@ -1,5 +1,5 @@
 :HL["/xxvii-rockefeller/cabinet/_next/static/css/226f4571965e8b3e.css","style"]
 :HL["/xxvii-rockefeller/cabinet/_next/static/css/087c3037891176fa.css","style"]
-:HL["/xxvii-rockefeller/cabinet/_next/static/css/42088914ed60f04b.css","style"]
+:HL["/xxvii-rockefeller/cabinet/_next/static/css/acad4925152a07ff.css","style"]
 :HL["/xxvii-rockefeller/media/finish.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"articles","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"chto-dolzhno-byt-na-lendinge","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"l77BntNxfVLegAzsG7OP0"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"articles","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"chto-dolzhno-byt-na-lendinge","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"zNJG2B8j5JtObXE16Y8S_"}

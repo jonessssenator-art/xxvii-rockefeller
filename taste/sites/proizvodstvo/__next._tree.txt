@@ -1,6 +1,6 @@
 :HL["/xxvii-rockefeller/taste/_next/static/css/226f4571965e8b3e.css","style"]
 :HL["/xxvii-rockefeller/taste/_next/static/css/087c3037891176fa.css","style"]
-:HL["/xxvii-rockefeller/taste/_next/static/css/42088914ed60f04b.css","style"]
+:HL["/xxvii-rockefeller/taste/_next/static/css/acad4925152a07ff.css","style"]
 :HL["/xxvii-rockefeller/taste/_next/static/css/d84e2bc030ea0912.css","style"]
 :HL["/xxvii-rockefeller/media/finish.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"sites","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"proizvodstvo","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"QpRk2CA8ImmumnsC7C0EE"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"sites","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"proizvodstvo","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"CBG5PmXZfYbuA8owV8pBm"}

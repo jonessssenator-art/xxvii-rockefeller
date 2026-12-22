@@ -128,3 +128,65 @@ body[data-edition] .oil.cabinet #about{display:grid;grid-template-columns:48% 1f
 .oil.cabinet #about .bio h2{font-size:clamp(54px,6.3vw,120px);line-height:1;margin:0 0 .45em;text-wrap:balance}
 .oil.cabinet #about .bio p{max-width:39ch;text-wrap:pretty}
 @media(max-width:760px){body[data-edition] .oil.cabinet #about{display:block;padding:0}.oil.cabinet #about .tea{mask-image:linear-gradient(#000 93%,transparent)}.oil.cabinet #about .bio{padding:7vw 6vw 13vw}.oil.cabinet #about .bio h2{font-size:12vw}}
+
+/* Shared reading rhythm for the two oil editions. */
+body:is([data-edition=cabinet],[data-edition=taste]){
+  --reading:clamp(17px,1.22vw + 2px,23px);
+  --heading:clamp(44px,6.1vw,112px);
+  --subheading:clamp(26px,2.55vw,48px);
+  --block:clamp(56px,6.4vw,132px);
+  --after-title:clamp(26px,3vw,60px);
+}
+body:is([data-edition=cabinet],[data-edition=taste]) main:not(.oil main) :is(h1,h2,h3){
+  text-wrap:balance;letter-spacing:-.028em;line-height:1.13;
+}
+body:is([data-edition=cabinet],[data-edition=taste]) main:not(.oil main) p{
+  text-wrap:pretty;line-height:1.55;
+}
+.oil:is(.cabinet,.taste) .intro h1{transform:none;width:auto;line-height:.96;letter-spacing:-.032em;padding:0}
+.oil.cabinet header .intro h1{font-size:min(16vw,22svh)}
+.oil.taste header .intro h1{font-size:min(12.8vw,20svh);font-weight:760;letter-spacing:-.035em}
+.oil:is(.cabinet,.taste) .intro p{line-height:1.24;letter-spacing:-.012em;text-wrap:balance;margin-top:clamp(14px,1.35vw,26px)}
+.oil.taste header .intro p{font-weight:550;font-size:clamp(19px,1.9vw,36px)}
+.oil.taste header nav b{letter-spacing:-.055em}
+.oil:is(.cabinet,.taste) header nav{letter-spacing:-.012em;line-height:1.32;font-size:clamp(15px,1.32vw,23px);font-weight:550}
+.oil:is(.cabinet,.taste) .cta{font-size:clamp(16px,1.18vw,22px);line-height:1.3;padding:.8em 1.55em}
+.oil:is(.cabinet,.taste) main>section:not(#rockefeller,#about,#services),.oil:is(.cabinet,.taste) footer{padding-block:var(--block)}
+.oil:is(.cabinet,.taste) :is(main,footer) h2.oil-title{
+  width:auto;font-size:var(--heading);letter-spacing:-.032em;line-height:1.06;
+  margin:0 0 var(--after-title);text-wrap:balance;transform:none;white-space:normal;
+}
+.oil.taste :is(main,footer) h2.oil-title{font-weight:750;letter-spacing:-.032em}
+.oil:is(.cabinet,.taste) #rockefeller h2.oil-title{font-size:clamp(38px,5.9vw,110px);margin-bottom:clamp(16px,1.7vw,34px)}
+.oil.cabinet #about .bio h2.oil-title{line-height:1.07;font-size:clamp(42px,5.5vw,108px);letter-spacing:-.03em;margin-bottom:.42em}
+.oil:is(.cabinet,.taste) main :is(h3,summary,.journey button),.oil:is(.cabinet,.taste) #journal .spread h3{
+  font-size:var(--subheading);line-height:1.16;letter-spacing:-.024em;text-wrap:balance;
+}
+.oil:is(.cabinet,.taste) main :is(.steps,.spread,.bio,details,.journey,.rates) :is(p,.journey span),.oil:is(.cabinet,.taste) footer .contactGrid p{
+  font-size:var(--reading);line-height:1.55;letter-spacing:0;text-wrap:pretty;
+}
+.oil:is(.cabinet,.taste) #about .bio p{font-size:clamp(18px,1.48vw,26px);max-width:42ch}
+.oil:is(.cabinet,.taste) .bio p+p{margin-top:.9em}
+.oil:is(.cabinet,.taste) .poster strong{transform:none;white-space:normal;line-height:1.09;letter-spacing:-.027em;text-wrap:balance;font-size:clamp(30px,3.8vw,72px)}
+.oil:is(.cabinet,.taste) .oil-title>span{display:inline-block}
+@keyframes oil-word{from{opacity:0;transform:translateY(.16em)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .oil:is(.cabinet,.taste) :is(.intro .oil-title,.entered)>span{
+   animation:oil-word .62s cubic-bezier(.22,1,.36,1) calc(var(--start,0ms) + var(--order)*72ms) backwards;
+ }
+ .oil:is(.cabinet,.taste) .intro p{--start:155ms}
+}
+@media(max-width:760px){
+ body:is([data-edition=cabinet],[data-edition=taste]){--heading:clamp(34px,10.4vw,60px);--subheading:clamp(24px,6.4vw,34px)}
+ .oil.cabinet header .intro h1{font-size:min(26vw,19svh)}
+ .oil.cabinet header .intro p{font-size:clamp(20px,6vw,30px);max-width:13em}
+ .oil.taste header .intro h1{font-size:15.2vw}
+ .oil.taste header .intro p{font-size:clamp(17px,4.7vw,23px)}
+ .oil:is(.cabinet,.taste) header nav{gap:3vw;font-size:clamp(13px,3.7vw,16px)}
+ .oil.cabinet #about .bio h2.oil-title{font-size:10.7vw}
+ .oil:is(.cabinet,.taste) #rockefeller h2.oil-title{font-size:10.5vw}
+}
+
+.oil.taste :is(#about,#services) h2.oil-title{font-size:var(--heading)}
+.oil.taste #work .posters .poster strong{width:100%;min-width:0;max-width:100%;font-size:clamp(28px,4.2vw,72px);font-weight:750}
+@media(max-width:800px){.oil.taste #work .posters .poster strong{font-size:clamp(26px,7vw,46px)}}
